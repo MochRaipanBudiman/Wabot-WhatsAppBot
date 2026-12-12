@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#0b141a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WABOT!" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>WABOT! · Panel Bot WhatsApp</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('botwa_theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#e8f5e9' : '#0b141a');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="authGate" class="auth-gate" hidden>
+    <div class="card auth-card">
+      <div class="auth-brand" aria-hidden="true">
+        <span class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </span>
+        <span class="brand-word">WABOT<span class="bang">!</span></span>
+      </div>
+      <span class="auth-eyebrow">Panel Bot WhatsApp</span>
+      <h2 id="authTitle">Masuk ke WABOT!</h2>
+      <p id="authDesc" class="hint" style="margin-top:0">Masukkan PIN dashboard untuk melanjutkan.</p>
+      <form id="authForm">
+        <label for="authPin">PIN Dashboard</label>
+        <input id="authPin" type="password" autocomplete="current-password" required placeholder="Masukkan PIN..." />
+        <div id="authErr" class="auth-error" hidden></div>
+        <div class="form-actions">
+          <button class="btn primary full" type="submit">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="appMain" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title">WABOT<span class="bang">!</span></div>
+          <div class="brand-sub">Panel Bot WhatsApp</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="Navigasi utama">
+        <div class="nav-section">
+          <div class="nav-section-title">Utama</div>
+          <button class="nav-item active" data-tab="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-tab="chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Perintah &amp; Balasan</span>
+          </button>
+          <button class="nav-item" data-tab="broadcast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+            <span>Broadcast</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Kelola</div>
+          <button class="nav-item" data-tab="group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Grup</span>
+          </button>
+          <button class="nav-item" data-tab="stats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Statistik</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Sistem</div>
+          <button class="nav-item" data-tab="config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Pengaturan</span>
+          </button>
+          <button class="nav-item" data-tab="backup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Backup &amp; Aplikasi</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="side-link" href="/?mode=bot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span>Mode Bot Ringkas</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-brand" id="brandHome" type="button" title="Kembali ke Dashboard" aria-label="WABOT! - kembali ke Dashboard">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </span>
+            <span class="brand-word">WABOT<span class="bang">!</span></span>
+          </button>
+          <div class="page-meta">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="page-subtitle" id="pageSub">Kontrol status, QR &amp; log bot</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btnInstallPwa" class="btn info small" hidden title="Pasang ke Layar Utama" aria-label="Pasang aplikasi ke layar utama">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span class="hide-xs">Pasang App</span>
+          </button>
+          <a id="modeSwitch" class="pill-btn" href="/" hidden>Mode Lengkap</a>
+          <button id="btnLang" class="pill-btn lang-btn" type="button" title="Ganti ke Bahasa Inggris" aria-label="Ganti ke Bahasa Inggris">EN</button>
+          <button id="btnTheme" class="icon-btn" type="button" title="Ganti tema Gelap/Terang" aria-label="Ganti tema Gelap/Terang">
+            <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button id="btnLogout" class="pill-btn" type="button" hidden>Keluar</button>
+          <div class="status-pill" title="Status koneksi WhatsApp">
+            <span id="statusDot" class="dot"></span>
+            <span id="statusText" aria-live="polite">Memuat...</span>
+            <small id="pidText"></small>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="tab-dashboard" class="tab active" aria-labelledby="pageTitle">
+          <div class="card hero-card">
+            <div class="hero-top">
+              <div>
+                <div class="hero-eyebrow">Status Mesin WhatsApp</div>
+                <h2 id="heroTitle" class="hero-title">Memuat status...</h2>
+                <p id="heroDesc" class="hint" style="margin-top:4px">Setiap perubahan konfigurasi perlu Restart bot untuk diterapkan.</p>
+              </div>
+              <div class="hero-actions">
+                <button id="btnStart" class="btn primary" title="Nyalakan bot WhatsApp" aria-label="Nyalakan bot WhatsApp">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                  <span>Start</span>
+                </button>
+                <button id="btnStop" class="btn danger" title="Hentikan bot WhatsApp" aria-label="Hentikan bot WhatsApp">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+                  <span>Stop</span>
+                </button>
+                <button id="btnRestart" class="btn warn" title="Mulai ulang bot WhatsApp" aria-label="Mulai ulang bot WhatsApp">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                  <span>Restart</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" role="region" aria-label="Ringkasan statistik utama">
+            <div class="kpi-card">
+              <span>Status Bot</span>
+              <strong id="kpiState">-</strong>
+              <small>Kondisi koneksi</small>
+            </div>
+            <div class="kpi-card">
+              <span>Grup Aktif</span>
+              <strong id="kpiGroups">0</strong>
+              <small>Grup yang diizinkan</small>
+            </div>
+            <div class="kpi-card">
+              <span>Pesan Hari Ini</span>
+              <strong id="kpiToday">0</strong>
+              <small>Sejak 00:00 WIB</small>
+            </div>
+            <div class="kpi-card">
+              <span>Broadcast Aktif</span>
+              <strong id="kpiBroadcasts">0</strong>
+              <small>Jadwal berjalan</small>
+            </div>
+          </div>
+
+          <div class="card guide-card">
+            <details class="guide-details" open>
+              <summary>
+                <span class="section-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                </span>
+                <span class="guide-summary">
+                  <strong>Panduan perintah cepat</strong>
+                  <small>Ketik di WhatsApp · prefix <code class="prefix-token">!</code></small>
+                </span>
+                <span class="guide-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="guide-grid">
+                <div class="guide-item"><code data-cmd="menu">!menu</code><span>Menu utama perintah bot</span></div>
+                <div class="guide-item"><code data-cmd="help">!help</code><span>Daftar perintah yang tersedia</span></div>
+                <div class="guide-item"><code data-cmd="ping">!ping</code><span>Cek status bot dan respons</span></div>
+                <div class="guide-item"><code data-cmd="waktu">!waktu</code><span>Tanggal dan jam WIB</span></div>
+                <div class="guide-item"><code data-cmd="echo">!echo</code><span>Mengulang teks yang dikirim</span></div>
+                <div class="guide-item"><code data-cmd="group">!group</code><span>Info grup dan ID grup</span></div>
+                <div class="guide-item"><code data-cmd="admin">!admin</code><span>Daftar admin grup</span></div>
+                <div class="guide-item"><code data-cmd="rules">!rules</code><span>Aturan grup</span></div>
+                <div class="guide-item"><code data-cmd="stats">!stats</code><span>Statistik pengirim teratas</span></div>
+                <div class="guide-item"><code data-cmd="tagall">!tagall</code><span>Mention semua anggota grup</span></div>
+              </div>
+            </details>
+          </div>
+
+          <div id="qrCard" class="card qr-card" hidden>
+            <div class="card-head">
+              <h2>Scan QR WhatsApp</h2>
+              <span class="badge custom">Perlu Tautkan</span>
+            </div>
+            <div class="qr-box">
+              <span id="qrHint">Menunggu QR Code...</span>
+              <img id="qrImg" alt="QR Code WhatsApp" hidden />
+            </div>
+            <p class="hint">Buka WhatsApp di HP → <b>Perangkat Tertaut</b> → <b>Tautkan Perangkat</b> lalu arahkan ke kode QR di atas.</p>
+          </div>
+
+          <div class="card log-card">
+            <div class="log-header">
+              <div>
+                <h2>Log Aktivitas</h2>
+                <div class="section-desc">Pantau pesan sistem, bot, dan error terbaru.</div>
+              </div>
+              <div class="log-tools">
+                <div class="seg-group" id="logFilters" role="group" aria-label="Filter log">
+                  <button type="button" class="seg-btn active" data-filter="all">Semua</button>
+                  <button type="button" class="seg-btn" data-filter="error">Error</button>
+                  <button type="button" class="seg-btn" data-filter="bot">Bot</button>
+                  <button type="button" class="seg-btn" data-filter="ui">UI</button>
+                </div>
+                <button type="button" id="btnAutoScroll" class="btn ghost small">Auto-scroll: Aktif</button>
+                <button type="button" id="btnJumpBottom" class="btn info small" hidden>↓ Ke Bawah</button>
+                <button type="button" id="btnCopyLogs" class="btn ghost small">Salin</button>
+              </div>
+            </div>
+            <div id="logs" class="logs" aria-live="polite">Memuat...</div>
+          </div>
+        </section>
+
+        <section id="tab-config" class="tab" aria-labelledby="pageTitle">
+          <div class="card">
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </span>
+              <div>
+                <h2>Pengaturan Bot &amp; Keamanan</h2>
+                <p class="section-desc">Atur prefix, akses dashboard, mesin Chrome, moderasi, dan perilaku bot secara global.</p>
+              </div>
+            </div>
+            <form id="configForm">
+              <div class="inline-form">
+                <div>
+                  <label for="cfgPrefix">Prefix perintah</label>
+                  <input id="cfgPrefix" name="BOT_PREFIX" required maxlength="5" placeholder="!" />
+                </div>
+                <div>
+                  <label for="cfgOwner">Nomor owner (tanpa +)</label>
+                  <input id="cfgOwner" name="OWNER_NUMBER" placeholder="6281234567890" />
+                </div>
+                <div>
+                  <label for="cfgPort">Port dashboard</label>
+                  <input id="cfgPort" name="UI_PORT" type="number" min="1" max="65535" />
+                </div>
+                <div>
+                  <label for="cfgUiPin">PIN Dashboard (untuk akses Wi-Fi)</label>
+                  <input id="cfgUiPin" name="UI_PIN" type="password" autocomplete="new-password" placeholder="Kosongkan bila lokal saja" />
+                </div>
+              </div>
+
+              <div id="clearPinWrap" class="switch-row" hidden>
+                <label class="switch-label" for="cfgClearPin">Hapus PIN dashboard saat ini (akses lokal saja)</label>
+                <label class="switch"><input id="cfgClearPin" type="checkbox" /><span class="slider"></span></label>
+              </div>
+
+              <label for="cfgChrome">Path Chrome (kosongkan untuk deteksi otomatis)</label>
+              <input id="cfgChrome" name="CHROME_PATH" placeholder="/data/data/com.termux/files/usr/bin/chromium-browser" />
+
+              <label for="cfgChromeArgs">Argumen Chrome tambahan (pisahkan dengan koma)</label>
+              <input id="cfgChromeArgs" name="CHROME_ARGS" placeholder="--single-process,--no-zygote" />
+
+              <p class="hint" style="margin-top:12px">Izin bot per grup sekarang diatur lewat toggle di tab <b>Grup</b>.</p>
+
+              <div class="switch-list">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Jalankan bot otomatis</div>
+                    <div class="switch-sub">Bot langsung aktif saat dashboard dinyalakan</div>
+                  </div>
+                  <label class="switch"><input id="cfgAutoStart" name="AUTO_START_BOT" type="checkbox" value="true" /><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Hanya merespons di grup</div>
+                    <div class="switch-sub">Abaikan pesan dari chat pribadi</div>
+                  </div>
+                  <label class="switch"><input id="cfgGroupOnly" name="GROUP_ONLY" type="checkbox" value="true" /><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Sambung ulang otomatis</div>
+                    <div class="switch-sub">Coba sambungkan kembali bila WhatsApp terputus (jeda 5 detik s.d. 2 menit, maks 5 kali)</div>
+                  </div>
+                  <label class="switch"><input id="cfgAutoReconnect" name="AUTO_RECONNECT" type="checkbox" value="true" /><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">!tagall hanya untuk admin grup</div>
+                    <div class="switch-sub">Owner tetap diizinkan meskipun opsi ini aktif</div>
+                  </div>
+                  <label class="switch"><input id="cfgTagallAdmin" name="tagallAdminOnly" type="checkbox" value="true" /><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Sambutan member baru</div>
+                    <div class="switch-sub">Kirim pesan saat anggota baru bergabung</div>
+                  </div>
+                  <label class="switch"><input id="cfgWelcomeEnabled" name="welcomeEnabled" type="checkbox" value="true" /><span class="slider"></span></label>
+                </div>
+              </div>
+
+              <h3 style="margin-top:24px">Jam tenang &amp; batas balasan</h3>
+              <div class="switch-list">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Aktifkan jam tenang</div>
+                    <div class="switch-sub">Auto-reply &amp; balasan AI berhenti; broadcast terjadwal dikirim setelah jam tenang berakhir</div>
+                  </div>
+                  <label class="switch"><input id="cfgQuietEnabled" type="checkbox" /><span class="slider"></span></label>
+                </div>
+              </div>
+
+              <div class="inline-form">
+                <div>
+                  <label for="cfgQuietStart">Mulai jam tenang (WIB)</label>
+                  <input id="cfgQuietStart" type="time" />
+                </div>
+                <div>
+                  <label for="cfgQuietEnd">Selesai jam tenang (WIB)</label>
+                  <input id="cfgQuietEnd" type="time" />
+                </div>
+              </div>
+              <p class="hint">Jam mulai lebih besar dari jam selesai berarti jendela melewati tengah malam (mis. 22:00–07:00). Perintah tetap bisa dipakai saat jam tenang.</p>
+
+              <label for="cfgIgnored">Nomor/JID yang diabaikan (pisah koma)</label>
+              <input id="cfgIgnored" placeholder="6281234567890, 120363...@g.us" />
+              <p class="hint">Pesan dari nomor atau grup ini tidak dihitung, tidak dimoderasi, dan tidak dibalas.</p>
+
+              <div class="inline-form">
+                <div>
+                  <label for="cfgCmdCooldown">Jeda antar perintah per pengirim (detik, 0 = mati)</label>
+                  <input id="cfgCmdCooldown" type="number" min="0" max="300" step="1" />
+                </div>
+                <div>
+                  <label for="cfgTagallCooldown">Jeda !tagall per pengirim (detik, 0 = mati)</label>
+                  <input id="cfgTagallCooldown" type="number" min="0" max="3600" step="1" />
+                </div>
+                <div>
+                  <label for="cfgAutoCooldown">Jeda auto-reply per pengirim (menit, 0 = mati)</label>
+                  <input id="cfgAutoCooldown" type="number" min="0" max="1440" step="1" />
+                </div>
+              </div>
+
+              <label for="cfgRules">Aturan grup default (dipakai !rules)</label>
+              <textarea id="cfgRules" name="rules" placeholder="Aturan grup..."></textarea>
+
+              <label for="cfgWelcomeMessage">Pesan sambutan member baru</label>
+              <textarea id="cfgWelcomeMessage" placeholder="👋 Selamat datang {mention} di *{group}*!"></textarea>
+              <p class="hint">Variabel: {mention} (sebut sebagai @nomor member baru), {phone}, {sender}, {group}, {rules}, {prefix}, {count}, {time}. Kosongkan pesan untuk tidak mengirim sambutan.</p>
+
+              <h3 style="margin-top:24px">Moderasi grup</h3>
+              <p class="hint" style="margin-top:0">Hanya berlaku di grup. Admin grup dan owner tidak pernah dimoderasi.</p>
+
+              <div class="switch-list">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Aktifkan moderasi</div>
+                    <div class="switch-sub">Sakelar utama; aturan di bawah hanya berjalan bila aktif</div>
+                  </div>
+                  <label class="switch"><input id="cfgModeration" type="checkbox" /><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Hapus pesan berisi link</div>
+                    <div class="switch-sub">http/https, www, dan undangan WhatsApp/Discord/Telegram</div>
+                  </div>
+                  <label class="switch"><input id="cfgAntiLink" type="checkbox" /><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Deteksi spam</div>
+                    <div class="switch-sub">Hapus pesan bila terlalu banyak dalam waktu singkat</div>
+                  </div>
+                  <label class="switch"><input id="cfgAntiSpam" type="checkbox" /><span class="slider"></span></label>
+                </div>
+              </div>
+
+              <div class="inline-form">
+                <div>
+                  <label for="cfgSpamMax">Batas pesan</label>
+                  <input id="cfgSpamMax" type="number" min="2" max="50" step="1" />
+                </div>
+                <div>
+                  <label for="cfgSpamWindow">Jendela waktu (detik)</label>
+                  <input id="cfgSpamWindow" type="number" min="2" max="300" step="1" />
+                </div>
+              </div>
+
+              <label for="cfgLinkWhitelist">Domain link yang diizinkan (pisah koma)</label>
+              <input id="cfgLinkWhitelist" placeholder="youtube.com, discord.gg" />
+              <p class="hint">Link ke domain ini tidak dihapus; subdomain ikut diizinkan.</p>
+
+              <label for="cfgWarnMessage">Pesan peringatan moderasi</label>
+              <textarea id="cfgWarnMessage" placeholder="⚠️ {mention} pesanmu dihapus otomatis: {reason}."></textarea>
+              <p class="hint">Variabel: {mention} (sebut pelanggar) dan {reason} (alasan penghapusan).</p>
+
+              <label for="cfgAdminOnly">Perintah khusus admin (pisah koma)</label>
+              <input id="cfgAdminOnly" placeholder="tagall, menu" />
+              <p class="hint">Perintah ini hanya bisa dipakai admin grup/owner. <b>tagall</b> juga punya opsi sendiri di atas.</p>
+
+              <h3 style="margin-top:24px">Notifikasi</h3>
+              <div class="switch-row">
+                <div>
+                  <div class="switch-title">Notifikasi browser saat bot terputus</div>
+                  <div class="switch-sub" id="notifyStatusText">Klik "Izinkan" lalu aktifkan sakelar ini.</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <button class="btn ghost small" type="button" id="btnNotifyPermission">Izinkan</button>
+                  <label class="switch"><input id="cfgNotify" type="checkbox" /><span class="slider"></span></label>
+                </div>
+              </div>
+              <p class="hint">Notifikasi muncul selama dashboard/PWA terbuka (boleh di latar belakang), termasuk saat bot berhasil menyambung kembali.</p>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Konfigurasi</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="tab-chat" class="tab" aria-labelledby="pageTitle">
+          <div class="card">
+            <div class="toolbar">
+              <input id="cmdSearch" class="search-input" type="search" placeholder="Cari perintah..." />
+              <button id="btnShowForm" class="btn primary">+ Tambah Perintah</button>
+            </div>
+
+            <form id="cmdForm" class="sub-panel" hidden>
+              <h2 id="cmdFormTitle">Perintah Baru</h2>
+              <input type="hidden" id="cmdEditing" />
+              <div class="inline-form">
+                <div>
+                  <label for="cmdName">Nama perintah (tanpa prefix)</label>
+                  <input id="cmdName" required pattern="[a-zA-Z0-9_-]+" placeholder="misal: info" />
+                </div>
+                <div>
+                  <label for="cmdDesc">Deskripsi (muncul di help)</label>
+                  <input id="cmdDesc" placeholder="Menampilkan informasi" />
+                </div>
+                <div>
+                  <label for="cmdScope">Tampilkan di</label>
+                  <select id="cmdScope">
+                    <option value="all">Semua chat</option>
+                    <option value="private">Hanya pesan pribadi</option>
+                    <option value="group">Hanya grup</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cmdCooldown">Jeda per pengirim (detik, opsional)</label>
+                  <input id="cmdCooldown" type="number" min="0" max="3600" step="1" placeholder="0" />
+                </div>
+              </div>
+
+              <label for="cmdReply">Balasan bot</label>
+              <div class="chip-row" id="cmdVarChips">
+                <span class="chip-label">Sisipkan:</span>
+                <button type="button" class="chip" data-var="{prefix}">{prefix}</button>
+                <button type="button" class="chip" data-var="{sender}">{sender}</button>
+                <button type="button" class="chip" data-var="{args}">{args}</button>
+                <button type="button" class="chip" data-var="{time}">{time}</button>
+              </div>
+              <textarea id="cmdReply" required placeholder="Halo {sender}, kamu mengetik {args}"></textarea>
+
+              <div class="switch-row" style="margin-top:12px">
+                <span class="switch-title">Aktifkan perintah</span>
+                <label class="switch"><input id="cmdEnabled" type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Perintah</button>
+                <button class="btn ghost" type="button" id="btnCancelForm">Batal</button>
+              </div>
+            </form>
+
+            <form id="cmdScopeForm" class="sub-panel" hidden>
+              <h2 id="cmdScopeTitle">Atur Tampilan Perintah</h2>
+              <input type="hidden" id="cmdScopeEditing" />
+              <label for="cmdScopeSelect">Tampilkan perintah bawaan ini di</label>
+              <select id="cmdScopeSelect">
+                <option value="all">Semua chat</option>
+                <option value="private">Hanya pesan pribadi</option>
+                <option value="group">Hanya grup</option>
+              </select>
+              <p class="hint">Pengaturan ini berlaku untuk perintah bawaan dan langsung memengaruhi <code>!help</code> serta apakah perintahnya bisa dipakai di chat tersebut.</p>
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Tampilan</button>
+                <button class="btn ghost" type="button" id="btnCmdScopeCancel">Batal</button>
+              </div>
+            </form>
+
+            <table class="resp-table">
+              <thead>
+                <tr><th>Perintah</th><th>Deskripsi</th><th>Balasan</th><th>Tampil di</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="cmdBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <input id="autoSearch" class="search-input" type="search" placeholder="Cari kata kunci..." />
+              <button id="btnShowAutoForm" class="btn primary">+ Tambah Auto-reply</button>
+            </div>
+
+            <form id="autoForm" class="sub-panel" hidden>
+              <h2 id="autoFormTitle">Auto-reply Baru</h2>
+              <input type="hidden" id="autoEditing" />
+              <div class="inline-form">
+                <div>
+                  <label for="autoKeyword">Kata kunci</label>
+                  <input id="autoKeyword" required placeholder="misal: terima kasih" />
+                </div>
+                <div>
+                  <label for="autoMatch">Pencocokan</label>
+                  <select id="autoMatch">
+                    <option value="contains">Mengandung kata kunci</option>
+                    <option value="starts">Dimulai dengan kata kunci</option>
+                    <option value="exact">Persis sama</option>
+                  </select>
+                </div>
+              </div>
+
+              <label for="autoScope">Berlaku di (pilih tujuan auto-reply)</label>
+              <select id="autoScope">
+                <option value="all">Semua chat (Pribadi &amp; Grup yang diizinkan)</option>
+                <option value="private">Hanya Chat Pribadi</option>
+                <option value="groups">Semua Grup (tanpa Chat Pribadi)</option>
+                <option value="selected">Pilih Target Spesifik (Pribadi / Grup tertentu)</option>
+              </select>
+
+              <div id="autoTargetsWrap" hidden>
+                <div class="picker-head">
+                  <label style="margin:12px 0 6px">Centang ke mana saja auto-reply ini aktif:</label>
+                  <div class="row" style="gap:6px">
+                    <button type="button" id="btnAutoPickAll" class="btn ghost small">Pilih Semua</button>
+                    <button type="button" id="btnAutoPickClear" class="btn ghost small">Kosongkan</button>
+                  </div>
+                </div>
+                <div id="autoTargetPicker" class="picker-box"></div>
+                <label for="autoManualTargets">ID grup tambahan manual (opsional, pisahkan koma)</label>
+                <input id="autoManualTargets" placeholder="120363...@g.us" />
+              </div>
+
+              <div id="autoScopeWarning" class="warn-note" hidden></div>
+
+              <label for="autoReply">Balasan</label>
+              <div class="chip-row" id="autoVarChips">
+                <span class="chip-label">Sisipkan:</span>
+                <button type="button" class="chip" data-var="{prefix}">{prefix}</button>
+                <button type="button" class="chip" data-var="{sender}">{sender}</button>
+                <button type="button" class="chip" data-var="{args}">{args}</button>
+                <button type="button" class="chip" data-var="{time}">{time}</button>
+              </div>
+              <textarea id="autoReply" placeholder="Sama-sama! 😊"></textarea>
+
+              <label>Gambar (opsional)</label>
+              <div class="image-picker">
+                <label class="btn ghost small file-label" for="autoImage">Pilih Gambar</label>
+                <input id="autoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                <button type="button" id="autoImageClear" class="btn ghost small">Hapus Gambar</button>
+                <span id="autoImageName" class="hint">Tanpa gambar</span>
+              </div>
+              <img id="autoImagePreview" class="img-preview" alt="Pratinjau gambar" hidden />
+              <p class="hint">Balasan boleh berupa teks, gambar, atau keduanya. Maksimal 4 MB.</p>
+
+              <div class="switch-row" style="margin-top:12px">
+                <span class="switch-title">Aktifkan auto-reply</span>
+                <label class="switch"><input id="autoEnabled" type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Auto-reply</button>
+                <button class="btn ghost" type="button" id="btnCancelAuto">Batal</button>
+              </div>
+            </form>
+
+            <table class="resp-table">
+              <thead>
+                <tr><th>Kata kunci</th><th>Cocokkan</th><th>Target</th><th>Balasan</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="autoBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Balas AI</h2>
+              <span class="badge" id="aiStatusBadge">Nonaktif</span>
+            </div>
+            <p class="hint">Bot menjawab pesan yang tidak cocok dengan auto-reply memakai API AI kompatibel-OpenAI (mis. Z.ai). Pengaturan langsung aktif tanpa restart bot.</p>
+
+            <form id="aiForm" class="sub-panel">
+              <div class="switch-row">
+                <span class="switch-title">Aktifkan balas AI</span>
+                <label class="switch"><input id="aiEnabled" type="checkbox" /><span class="slider"></span></label>
+              </div>
+
+              <div class="inline-form">
+                <div>
+                  <label for="aiScope">Berlaku di</label>
+                  <select id="aiScope">
+                    <option value="private">Hanya Chat Pribadi</option>
+                    <option value="groups">Semua Grup (yang diizinkan)</option>
+                    <option value="all">Semua Chat (Pribadi &amp; Grup)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="aiModel">Model</label>
+                  <input id="aiModel" placeholder="glm-4-flash" />
+                </div>
+                <div>
+                  <label for="aiDailyLimit">Batas balasan AI per chat per hari (0 = tanpa batas)</label>
+                  <input id="aiDailyLimit" type="number" min="0" max="1000" step="1" placeholder="0" />
+                </div>
+              </div>
+
+              <label for="aiBaseUrl">Base URL API (OpenAI-compatible)</label>
+              <input id="aiBaseUrl" placeholder="https://api.z.ai/api/paas/v4" />
+
+              <label for="aiApiKey">API key</label>
+              <input id="aiApiKey" type="password" autocomplete="off" placeholder="Belum diatur" />
+              <p class="hint" id="aiKeyHint">Kunci disimpan lokal di data/ai-config.json dan tidak ikut backup.</p>
+
+              <label for="aiSystemPrompt">Instruksi sistem (kepribadian bot)</label>
+              <textarea id="aiSystemPrompt" placeholder="Kamu adalah asisten WhatsApp yang ramah..."></textarea>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Balas AI</button>
+                <button class="btn ghost" type="button" id="btnAiTest">Tes Balasan</button>
+              </div>
+              <div id="aiTestResult" class="warn-note" hidden></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="tab-broadcast" class="tab" aria-labelledby="pageTitle">
+          <div class="card">
+            <div class="toolbar">
+              <input id="bcSearch" class="search-input" type="search" placeholder="Cari broadcast..." />
+              <button id="btnShowBroadcastForm" class="btn primary">+ Tambah Broadcast</button>
+            </div>
+
+            <form id="broadcastForm" class="sub-panel" hidden>
+              <h2 id="broadcastFormTitle">Broadcast Baru</h2>
+              <input type="hidden" id="bcEditing" />
+              <input type="hidden" id="bcOriginalValue" />
+              <div class="inline-form">
+                <div>
+                  <label for="bcName">Nama broadcast</label>
+                  <input id="bcName" required placeholder="misal: Pengingat pagi" />
+                </div>
+                <div>
+                  <label for="bcTarget">Kirim ke</label>
+                  <select id="bcTarget"><option value="all">Semua grup yang diizinkan</option></select>
+                </div>
+                <div>
+                  <label for="bcType">Jenis jadwal</label>
+                  <select id="bcType">
+                    <option value="daily">Setiap hari (jam WIB)</option>
+                    <option value="interval">Interval (menit)</option>
+                    <option value="once">Sekali (tanggal &amp; jam WIB)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bcValue" id="bcValueLabel">Jam (WIB)</label>
+                  <input id="bcValue" type="time" required />
+                </div>
+              </div>
+              <label for="bcMessage">Pesan</label>
+              <textarea id="bcMessage" placeholder="Pesan yang dikirim ke grup..."></textarea>
+
+              <label>Gambar (opsional)</label>
+              <div class="image-picker">
+                <label class="btn ghost small file-label" for="bcImage">Pilih Gambar</label>
+                <input id="bcImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                <button type="button" id="bcImageClear" class="btn ghost small">Hapus Gambar</button>
+                <span id="bcImageName" class="hint">Tanpa gambar</span>
+              </div>
+              <img id="bcImagePreview" class="img-preview" alt="Pratinjau gambar" hidden />
+              <p class="hint">Broadcast boleh berupa teks, gambar, atau teks dengan caption gambar. Maksimal 4 MB.</p>
+              <div class="switch-row" style="margin-top:12px">
+                <span class="switch-title">Aktifkan jadwal</span>
+                <label class="switch"><input id="bcEnabled" type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Broadcast</button>
+                <button class="btn ghost" type="button" id="btnCancelBroadcast">Batal</button>
+              </div>
+              <p class="hint">Semua jadwal memakai zona waktu Asia/Jakarta (WIB).</p>
+            </form>
+
+            <table class="resp-table">
+              <thead>
+                <tr><th>Nama</th><th>Jadwal</th><th>Target</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="broadcastBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-group" class="tab" aria-labelledby="pageTitle">
+          <div class="card">
+            <div class="card-head">
+              <h2>Daftar Grup</h2>
+              <button id="btnRefreshGroups" class="btn ghost small" type="button">Muat ulang</button>
+            </div>
+            <div class="toolbar" style="margin-top:12px">
+              <input id="grpSearch" class="search-input" type="search" placeholder="Cari nama atau ID grup..." />
+            </div>
+            <div id="grpDetected" class="group-list"></div>
+          </div>
+
+          <div id="groupDetail" class="card" hidden>
+            <div class="card-head">
+              <div>
+                <h2 id="grpDetailTitle">Pengaturan Grup</h2>
+                <div id="grpInfo" class="hint" style="margin-top:2px"></div>
+              </div>
+              <span id="grpAllowedBadge" class="badge"></span>
+            </div>
+            <input type="hidden" id="grpId" />
+
+            <div class="switch-row" style="margin-top:12px">
+              <div>
+                <div class="switch-title">Izinkan bot di grup ini</div>
+                <div class="switch-sub">Dimatikan = bot mengabaikan pesan dari grup ini</div>
+              </div>
+              <label class="switch"><input id="grpAllowed" type="checkbox" /><span class="slider"></span></label>
+            </div>
+
+            <form id="groupForm" class="sub-panel">
+              <h3>Pesan &amp; sambutan grup ini</h3>
+              <label for="grpPrefix">Prefix grup (kosongkan = pakai prefix global)</label>
+              <input id="grpPrefix" maxlength="5" placeholder="!" />
+
+              <label for="grpRules">Aturan grup (kosongkan = pakai aturan global)</label>
+              <textarea id="grpRules" placeholder="Aturan khusus grup ini..."></textarea>
+
+              <label for="grpTagallAdmin">!tagall hanya untuk admin</label>
+              <select id="grpTagallAdmin">
+                <option value="">Pakai pengaturan global</option>
+                <option value="true">Ya, hanya admin</option>
+                <option value="false">Tidak, semua anggota boleh</option>
+              </select>
+
+              <label for="grpWelcomeEnabled">Sambutan member baru</label>
+              <select id="grpWelcomeEnabled">
+                <option value="">Pakai pengaturan global</option>
+                <option value="true">Aktif untuk grup ini</option>
+                <option value="false">Nonaktif untuk grup ini</option>
+              </select>
+
+              <label for="grpWelcomeMessage">Pesan sambutan grup ini (kosongkan = pakai global)</label>
+              <textarea id="grpWelcomeMessage" placeholder="Selamat datang {mention} di {group}!"></textarea>
+              <p class="hint">{mention} akan menyebut member baru sebagai @nomor.</p>
+
+              <h3 style="margin-top:24px">Moderasi grup ini</h3>
+              <label for="grpModeration">Moderasi</label>
+              <select id="grpModeration">
+                <option value="">Pakai pengaturan global</option>
+                <option value="true">Aktif untuk grup ini</option>
+                <option value="false">Nonaktif untuk grup ini</option>
+              </select>
+
+              <label for="grpAntiLink">Hapus pesan berisi link</label>
+              <select id="grpAntiLink">
+                <option value="">Pakai pengaturan global</option>
+                <option value="true">Ya</option>
+                <option value="false">Tidak</option>
+              </select>
+
+              <label for="grpAntiSpam">Deteksi spam</label>
+              <select id="grpAntiSpam">
+                <option value="">Pakai pengaturan global</option>
+                <option value="true">Ya</option>
+                <option value="false">Tidak</option>
+              </select>
+
+              <label for="grpAdminOnly">Perintah khusus admin grup ini (kosongkan = pakai global)</label>
+              <input id="grpAdminOnly" placeholder="tagall, menu" />
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Simpan Pengaturan</button>
+                <button class="btn danger" type="button" id="btnResetGroup">Kembali ke Global</button>
+              </div>
+            </form>
+
+            <div class="sub-panel">
+              <h3>Perintah khusus grup ini</h3>
+              <div class="toolbar">
+                <button id="btnGrpCmdShow" class="btn ghost small" type="button">+ Tambah Perintah</button>
+              </div>
+              <form id="grpCmdForm" class="sub-panel" hidden>
+                <input type="hidden" id="grpCmdEditing" />
+                <div class="inline-form">
+                  <div>
+                    <label for="grpCmdName">Nama perintah (tanpa prefix)</label>
+                    <input id="grpCmdName" required pattern="[a-zA-Z0-9_-]+" placeholder="misal: info" />
+                  </div>
+                  <div>
+                    <label for="grpCmdDesc">Deskripsi</label>
+                    <input id="grpCmdDesc" placeholder="Menampilkan informasi" />
+                  </div>
+                </div>
+                <label for="grpCmdReply">Balasan bot</label>
+                <textarea id="grpCmdReply" required placeholder="Halo {sender}!"></textarea>
+                <div class="switch-row" style="margin-top:12px">
+                  <span class="switch-title">Aktifkan perintah</span>
+                  <label class="switch"><input id="grpCmdEnabled" type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="form-actions">
+                  <button class="btn primary" type="submit">Simpan Perintah</button>
+                  <button class="btn ghost" type="button" id="btnGrpCmdCancel">Batal</button>
+                </div>
+              </form>
+              <table class="resp-table">
+                <thead><tr><th>Perintah</th><th>Deskripsi</th><th>Balasan</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="grpCmdBody"></tbody>
+              </table>
+            </div>
+
+            <div class="sub-panel">
+              <h3>Auto-reply khusus grup ini</h3>
+              <div class="toolbar">
+                <button id="btnGrpAutoShow" class="btn ghost small" type="button">+ Tambah Auto-reply</button>
+              </div>
+              <form id="grpAutoForm" class="sub-panel" hidden>
+                <input type="hidden" id="grpAutoEditing" />
+                <div class="inline-form">
+                  <div>
+                    <label for="grpAutoKeyword">Kata kunci</label>
+                    <input id="grpAutoKeyword" required placeholder="misal: terima kasih" />
+                  </div>
+                  <div>
+                    <label for="grpAutoMatch">Pencocokan</label>
+                    <select id="grpAutoMatch">
+                      <option value="contains">Mengandung kata kunci</option>
+                      <option value="starts">Dimulai dengan kata kunci</option>
+                      <option value="exact">Persis sama</option>
+                    </select>
+                  </div>
+                </div>
+                <label for="grpAutoReply">Balasan</label>
+                <textarea id="grpAutoReply" placeholder="Sama-sama! 😊"></textarea>
+
+                <label>Gambar (opsional)</label>
+                <div class="image-picker">
+                  <label class="btn ghost small file-label" for="grpAutoImage">Pilih Gambar</label>
+                  <input id="grpAutoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                  <button type="button" id="grpAutoImageClear" class="btn ghost small">Hapus Gambar</button>
+                  <span id="grpAutoImageName" class="hint">Tanpa gambar</span>
+                </div>
+                <img id="grpAutoImagePreview" class="img-preview" alt="Pratinjau gambar" hidden />
+                <p class="hint">Balasan boleh berupa teks, gambar, atau keduanya. Maksimal 4 MB.</p>
+
+                <div class="switch-row" style="margin-top:12px">
+                  <span class="switch-title">Aktifkan auto-reply</span>
+                  <label class="switch"><input id="grpAutoEnabled" type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="form-actions">
+                  <button class="btn primary" type="submit">Simpan Auto-reply</button>
+                  <button class="btn ghost" type="button" id="btnGrpAutoCancel">Batal</button>
+                </div>
+              </form>
+              <table class="resp-table">
+                <thead><tr><th>Kata kunci</th><th>Cocokkan</th><th>Balasan</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="grpAutoBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-stats" class="tab" aria-labelledby="pageTitle">
+          <div class="card">
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </span>
+              <div>
+                <h2>Statistik Pesan</h2>
+                <p class="section-desc">Ringkasan aktivitas pesan, pengirim teratas, dan tren 14 hari.</p>
+              </div>
+              <button id="btnRefreshStats" class="btn ghost small" type="button">Muat ulang</button>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:16px">
+              <div class="kpi-card">
+                <span>Total Pesan</span>
+                <strong id="statTotal">0</strong>
+                <small>Semua waktu</small>
+              </div>
+              <div class="kpi-card">
+                <span>Hari Ini</span>
+                <strong id="statToday">0</strong>
+                <small>00:00 WIB</small>
+              </div>
+              <div class="kpi-card">
+                <span>Pengirim Tercatat</span>
+                <strong id="statSenders">0</strong>
+                <small>Unik</small>
+              </div>
+              <div class="kpi-card">
+                <span>Grup Aktif</span>
+                <strong id="statGroups">0</strong>
+                <small>Dengan aktivitas</small>
+              </div>
+            </div>
+            <div class="chart-head">
+              <h3>Aktivitas 14 hari terakhir</h3>
+              <span class="hint">Ketuk batang grafik untuk detail</span>
+            </div>
+            <div id="chart" class="chart" role="img" aria-label="Grafik aktivitas 14 hari"></div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>Pengirim Teratas</h3>
+              </div>
+              <table class="resp-table">
+                <thead><tr><th>Pengirim</th><th>Pesan</th></tr></thead>
+                <tbody id="topSenders"></tbody>
+              </table>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>Aktivitas per Grup</h3>
+              </div>
+              <table class="resp-table">
+                <thead><tr><th>Grup</th><th>Pesan</th><th>Anggota aktif</th></tr></thead>
+                <tbody id="groupStatBody"></tbody>
+              </table>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>Perintah Teratas</h3>
+              </div>
+              <table class="resp-table">
+                <thead><tr><th>Perintah</th><th>Jumlah</th></tr></thead>
+                <tbody id="cmdStatBody"></tbody>
+              </table>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>Riwayat Moderasi</h3>
+                <button id="btnClearModLog" class="btn ghost small" type="button">Bersihkan</button>
+              </div>
+              <p class="hint">Pesan terakhir yang dihapus otomatis oleh moderasi.</p>
+              <table class="resp-table">
+                <thead><tr><th>Waktu</th><th>Grup</th><th>Pelaku</th><th>Alasan</th><th>Pesan</th></tr></thead>
+                <tbody id="modLogBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-backup" class="tab" aria-labelledby="pageTitle">
+          <div class="card">
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </span>
+              <div>
+                <h2>Backup &amp; Restore</h2>
+                <p class="section-desc">Cadangkan atau pulihkan data konfigurasi bot.</p>
+              </div>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:16px">
+              <div class="kpi-card">
+                <button class="btn primary full" id="btnDownloadBackup" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Unduh Backup (.json)</span>
+                </button>
+              </div>
+              <div class="kpi-card">
+                <div style="display:flex;flex-direction:column">
+                  <label class="btn ghost small file-label" style="width:100%;text-align:center">
+                    <span>Pilih File Backup</span>
+                    <input id="backupFile" type="file" accept=".json" hidden />
+                  </label>
+                  <button class="btn primary full" id="btnRestoreBackup" type="button" style="margin-top:8px">Pulihkan</button>
+                </div>
+              </div>
+            </div>
+            <div id="restoreInfo" class="warn-note" hidden></div>
+
+            <div class="card" style="margin-top:24px;border-color:color-mix(in srgb, var(--danger) 35%, transparent);background:var(--danger-soft)">
+              <div class="card-head">
+                <h3 style="color:var(--danger)">Hapus Konfigurasi Global</h3>
+              </div>
+              <p class="hint" style="color:var(--text)">Menghapus <strong>pengaturan global</strong> (aturan, sambutan, moderasi, daftar perintah admin), semua <strong>perintah kustom</strong>, <strong>auto-reply global</strong>, dan semua <strong>jadwal broadcast</strong>.</p>
+              <p class="hint" style="color:var(--text)">Tidak menghapus: statistik pesan, pengaturan/perintah/auto-reply per grup, sesi WhatsApp, dan file <code>data/</code>.</p>
+              <p class="hint" style="color:var(--text)">Unduh backup dulu bila ragu.</p>
+              <button class="btn danger" id="btnDeleteGlobal" type="button">HAPUS</button>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <div class="card-head">
+                <h3>Aplikasi Android (PWA)</h3>
+              </div>
+              <p class="hint">Pasang dashboard ini sebagai aplikasi Android agar langsung muncul ikon <strong>WABOT!</strong> di layar utama dan bisa dibuka layar penuh tanpa address bar.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <button class="btn primary" id="btnInstallPwaCard" type="button">Pasang Aplikasi Android</button>
+                <button class="btn info" id="btnOpenCompact" type="button">Buka Mode Ringkas</button>
+              </div>
+              <p id="pwaStatusText" class="hint" style="margin-top:10px"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="moreSheet" class="sheet-backdrop" hidden>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2>Lainnya</h2>
+        <button class="icon-btn" id="btnCloseMore" type="button" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="sheet-grid" id="moreGrid"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi seluler">
+    <button class="bnav-item active" data-tab="dashboard" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="bnav-item" data-tab="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <span>Chat</span>
+    </button>
+    <button class="bnav-item" data-tab="broadcast">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+      <span>Broadcast</span>
+    </button>
+    <button class="bnav-item" data-tab="stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span>Statistik</span>
+    </button>
+    <button class="bnav-item" id="btnMoreNav" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+      <span>Lainnya</span>
+    </button>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
