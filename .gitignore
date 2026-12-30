@@ -1,0 +1,11 @@
+# Sensitif — jangan di-commit
+.env
+data/
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Dependensi
+node_modules/
+
+# Log & sementara
+*.log

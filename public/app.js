@@ -27,6 +27,34 @@ const TAB_META = {
   backup: ['Backup & App', 'Cadangkan data, pulihkan & pasang PWA'],
 };
 
+// Helper tombol aksi kecil: ikon stroke 2 + label, konsisten dengan tombol statis
+const BTN_ICONS = {
+  Edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>',
+  Hapus: '<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line>',
+  Kirim: '<line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>',
+  Atur: '<line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>',
+};
+
+function smallBtn(label, cls) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn ' + (cls || 'ghost') + ' small';
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('fill', 'none');
+  icon.setAttribute('stroke', 'currentColor');
+  icon.setAttribute('stroke-width', '2');
+  icon.setAttribute('stroke-linecap', 'round');
+  icon.setAttribute('stroke-linejoin', 'round');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = BTN_ICONS[label] || BTN_ICONS.Edit;
+  btn.appendChild(icon);
+  const span = document.createElement('span');
+  span.textContent = label;
+  btn.appendChild(span);
+  return btn;
+}
+
 const LABEL_STATE = {
   stopped: 'Bot mati',
   starting: 'Menjalankan...',
@@ -622,16 +650,10 @@ function renderCommands() {
     const action = document.createElement('td');
     action.className = 'cell-actions';
     if (!cmd.builtin) {
-      const edit = document.createElement('button');
-      edit.type = 'button';
-      edit.className = 'btn ghost small';
-      edit.textContent = 'Edit';
+      const edit = smallBtn('Edit', 'ghost');
       edit.onclick = () => fillCommandForm(cmd);
 
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'btn danger small';
-      del.textContent = 'Hapus';
+      const del = smallBtn('Hapus', 'danger');
       del.onclick = async () => {
         if (!confirm(`Hapus perintah ${currentPrefix}${cmd.name}?`)) return;
         try {
@@ -643,10 +665,7 @@ function renderCommands() {
 
       action.append(edit, del);
     } else {
-      const atur = document.createElement('button');
-      atur.type = 'button';
-      atur.className = 'btn ghost small';
-      atur.textContent = 'Atur';
+      const atur = smallBtn('Atur', 'ghost');
       atur.onclick = () => fillScopeForm(cmd);
       action.appendChild(atur);
     }
@@ -957,10 +976,7 @@ function renderAuto() {
 
     const action = document.createElement('td');
     action.className = 'cell-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'btn ghost small';
-    edit.textContent = 'Edit';
+    const edit = smallBtn('Edit', 'ghost');
     edit.onclick = () => {
       $('autoEditing').value = item.id || '';
       $('autoFormTitle').textContent = 'Edit Auto-reply';
@@ -976,10 +992,7 @@ function renderAuto() {
       $('autoForm').scrollIntoView({ behavior: 'smooth' });
     };
 
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'btn danger small';
-    del.textContent = 'Hapus';
+    const del = smallBtn('Hapus', 'danger');
     del.onclick = async () => {
       if (!confirm(`Hapus auto-reply "${item.keyword}"?`)) return;
       try {
@@ -1138,16 +1151,10 @@ function renderBroadcasts() {
 
     const action = document.createElement('td');
     action.className = 'cell-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'btn ghost small';
-    edit.textContent = 'Edit';
+    const edit = smallBtn('Edit', 'ghost');
     edit.onclick = () => fillBroadcastForm(item);
 
-    const send = document.createElement('button');
-    send.type = 'button';
-    send.className = 'btn info small';
-    send.textContent = 'Kirim';
+    const send = smallBtn('Kirim', 'info');
     send.onclick = async () => {
       try {
         const res = await api('/api/broadcasts/' + encodeURIComponent(item.id) + '/test', { method: 'POST' });
@@ -1155,10 +1162,7 @@ function renderBroadcasts() {
       } catch (err) { toast(err.message, true); }
     };
 
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'btn danger small';
-    del.textContent = 'Hapus';
+    const del = smallBtn('Hapus', 'danger');
     del.onclick = async () => {
       if (!confirm(`Hapus broadcast "${item.name}"?`)) return;
       try {
@@ -1275,10 +1279,7 @@ function renderGroupsList() {
     const badge = document.createElement('span');
     badge.className = 'badge' + (g.allowed === false ? '' : ' custom');
     badge.textContent = status;
-    const pilih = document.createElement('button');
-    pilih.type = 'button';
-    pilih.className = 'btn ghost small';
-    pilih.textContent = 'Atur';
+    const pilih = smallBtn('Atur', 'ghost');
     pilih.onclick = () => selectGroup(g.id);
     item.append(info, badge, pilih);
     box.appendChild(item);
@@ -1375,10 +1376,7 @@ function renderGrpCommands(items) {
     }, `Aktifkan ${item.name}`));
     const action = document.createElement('td');
     action.className = 'cell-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'btn ghost small';
-    edit.textContent = 'Edit';
+    const edit = smallBtn('Edit', 'ghost');
     edit.onclick = () => {
       $('grpCmdEditing').value = item.name;
       $('grpCmdName').value = item.name;
@@ -1388,10 +1386,7 @@ function renderGrpCommands(items) {
       $('grpCmdForm').hidden = false;
       $('grpCmdForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'btn danger small';
-    del.textContent = 'Hapus';
+    const del = smallBtn('Hapus', 'danger');
     del.onclick = async () => {
       if (!confirm(`Hapus perintah ${currentGroupPrefix}${item.name} dari grup ini?`)) return;
       try {
@@ -1447,10 +1442,7 @@ function renderGrpAuto(items) {
     }, `Aktifkan ${item.keyword}`));
     const action = document.createElement('td');
     action.className = 'cell-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.className = 'btn ghost small';
-    edit.textContent = 'Edit';
+    const edit = smallBtn('Edit', 'ghost');
     edit.onclick = () => {
       $('grpAutoEditing').value = item.id || '';
       $('grpAutoKeyword').value = item.keyword || '';
@@ -1461,10 +1453,7 @@ function renderGrpAuto(items) {
       $('grpAutoForm').hidden = false;
       $('grpAutoForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'btn danger small';
-    del.textContent = 'Hapus';
+    const del = smallBtn('Hapus', 'danger');
     del.onclick = async () => {
       if (!confirm(`Hapus auto-reply "${item.keyword}" dari grup ini?`)) return;
       try {
@@ -1756,7 +1745,27 @@ document.querySelectorAll('.nav-item[data-tab], .bnav-item[data-tab], .sheet-btn
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-$('btnMoreNav').addEventListener('click', () => { $('moreSheet').hidden = false; });
+// Sheet "Lainnya": isi daftar tab sekunder saat sheet dibuka
+function populateMoreSheet() {
+  const grid = $('moreGrid');
+  if (!grid || grid.children.length) return;
+  const extraTabs = [
+    { tab: 'group', label: 'Grup', sub: 'Izin bot & pengaturan per grup', icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>' },
+    { tab: 'config', label: 'Pengaturan', sub: 'Prefix, PIN, jam tenang, moderasi', icon: '<circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>' },
+    { tab: 'backup', label: 'Backup & Aplikasi', sub: 'Unduh, pulihkan & pasang PWA', icon: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>' },
+  ];
+  extraTabs.forEach(({ tab, label, sub, icon }) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sheet-btn';
+    btn.dataset.tab = tab;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icon}</svg><span>${label}</span><small>${sub}</small>`;
+    btn.addEventListener('click', () => switchTab(tab));
+    grid.appendChild(btn);
+  });
+}
+
+$('btnMoreNav').addEventListener('click', () => { populateMoreSheet(); $('moreSheet').hidden = false; });
 $('btnCloseMore').addEventListener('click', () => { $('moreSheet').hidden = true; });
 $('moreSheet').addEventListener('click', (event) => {
   if (event.target === $('moreSheet')) $('moreSheet').hidden = true;

@@ -46,7 +46,10 @@
         <input id="authPin" type="password" autocomplete="current-password" required placeholder="Masukkan PIN..." />
         <div id="authErr" class="auth-error" hidden></div>
         <div class="form-actions">
-          <button class="btn primary full" type="submit">Masuk</button>
+          <button class="btn primary full" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+            <span>Masuk</span>
+          </button>
         </div>
       </form>
     </div>
@@ -144,7 +147,10 @@
             <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
             <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
-          <button id="btnLogout" class="pill-btn" type="button" hidden>Keluar</button>
+          <button id="btnLogout" class="pill-btn" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <span>Keluar</span>
+          </button>
           <div class="status-pill" title="Status koneksi WhatsApp">
             <span id="statusDot" class="dot"></span>
             <span id="statusText" aria-live="polite">Memuat...</span>
@@ -164,11 +170,11 @@
               </div>
               <div class="hero-actions">
                 <button id="btnStart" class="btn primary" title="Nyalakan bot WhatsApp" aria-label="Nyalakan bot WhatsApp">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
                   <span>Start</span>
                 </button>
                 <button id="btnStop" class="btn danger" title="Hentikan bot WhatsApp" aria-label="Hentikan bot WhatsApp">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
                   <span>Stop</span>
                 </button>
                 <button id="btnRestart" class="btn warn" title="Mulai ulang bot WhatsApp" aria-label="Mulai ulang bot WhatsApp">
@@ -180,25 +186,45 @@
           </div>
 
           <div class="kpi-grid" role="region" aria-label="Ringkasan statistik utama">
-            <div class="kpi-card">
-              <span>Status Bot</span>
-              <strong id="kpiState">-</strong>
-              <small>Kondisi koneksi</small>
+            <div class="kpi-card kpi-bot">
+              <span class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v1a7 7 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v4"></path><circle cx="9" cy="10" r="1" fill="currentColor"></circle><circle cx="15" cy="10" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <div class="kpi-body">
+                <span>Status Bot</span>
+                <strong id="kpiState">-</strong>
+                <small>Kondisi koneksi</small>
+              </div>
             </div>
-            <div class="kpi-card">
-              <span>Grup Aktif</span>
-              <strong id="kpiGroups">0</strong>
-              <small>Grup yang diizinkan</small>
+            <div class="kpi-card kpi-info">
+              <span class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </span>
+              <div class="kpi-body">
+                <span>Grup Aktif</span>
+                <strong id="kpiGroups">0</strong>
+                <small>Grup yang diizinkan</small>
+              </div>
             </div>
-            <div class="kpi-card">
-              <span>Pesan Hari Ini</span>
-              <strong id="kpiToday">0</strong>
-              <small>Sejak 00:00 WIB</small>
+            <div class="kpi-card kpi-warn">
+              <span class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </span>
+              <div class="kpi-body">
+                <span>Pesan Hari Ini</span>
+                <strong id="kpiToday">0</strong>
+                <small>Sejak 00:00 WIB</small>
+              </div>
             </div>
-            <div class="kpi-card">
-              <span>Broadcast Aktif</span>
-              <strong id="kpiBroadcasts">0</strong>
-              <small>Jadwal berjalan</small>
+            <div class="kpi-card kpi-info">
+              <span class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+              </span>
+              <div class="kpi-body">
+                <span>Broadcast Aktif</span>
+                <strong id="kpiBroadcasts">0</strong>
+                <small>Jadwal berjalan</small>
+              </div>
             </div>
           </div>
 
@@ -254,9 +280,18 @@
                   <button type="button" class="seg-btn" data-filter="bot">Bot</button>
                   <button type="button" class="seg-btn" data-filter="ui">UI</button>
                 </div>
-                <button type="button" id="btnAutoScroll" class="btn ghost small">Auto-scroll: Aktif</button>
-                <button type="button" id="btnJumpBottom" class="btn info small" hidden>↓ Ke Bawah</button>
-                <button type="button" id="btnCopyLogs" class="btn ghost small">Salin</button>
+                <button id="btnAutoScroll" class="btn ghost small" type="button" title="Ketuk untuk mengaktifkan/menjeda auto-scroll log">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12 5 12 19"></polyline><polyline points="6 13 12 19 18 13"></polyline></svg>
+                  <span>Auto-scroll: Aktif</span>
+                </button>
+                <button type="button" id="btnJumpBottom" class="btn info small" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="6 13 12 19 18 13"></polyline></svg>
+                  <span>Ke Bawah</span>
+                </button>
+                <button type="button" id="btnCopyLogs" class="btn ghost small">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Salin</span>
+                </button>
               </div>
             </div>
             <div id="logs" class="logs" aria-live="polite">Memuat...</div>
@@ -451,14 +486,20 @@
                   <div class="switch-sub" id="notifyStatusText">Klik "Izinkan" lalu aktifkan sakelar ini.</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px">
-                  <button class="btn ghost small" type="button" id="btnNotifyPermission">Izinkan</button>
+                  <button class="btn ghost small" type="button" id="btnNotifyPermission">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span>Izinkan</span>
+                  </button>
                   <label class="switch"><input id="cfgNotify" type="checkbox" /><span class="slider"></span></label>
                 </div>
               </div>
               <p class="hint">Notifikasi muncul selama dashboard/PWA terbuka (boleh di latar belakang), termasuk saat bot berhasil menyambung kembali.</p>
 
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Konfigurasi</button>
+                <button class="btn primary" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Simpan Konfigurasi</span>
+              </button>
               </div>
             </form>
           </div>
@@ -466,9 +507,21 @@
 
         <section id="tab-chat" class="tab" aria-labelledby="pageTitle">
           <div class="card">
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </span>
+              <div>
+                <h2>Perintah &amp; Balasan</h2>
+                <p class="section-desc">Kelola perintah kustom, auto-reply, dan balasan AI dalam satu tempat.</p>
+              </div>
+            </div>
             <div class="toolbar">
               <input id="cmdSearch" class="search-input" type="search" placeholder="Cari perintah..." />
-              <button id="btnShowForm" class="btn primary">+ Tambah Perintah</button>
+              <button id="btnShowForm" class="btn primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Perintah</span>
+              </button>
             </div>
 
             <form id="cmdForm" class="sub-panel" hidden>
@@ -513,8 +566,14 @@
               </div>
 
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Perintah</button>
-                <button class="btn ghost" type="button" id="btnCancelForm">Batal</button>
+                <button class="btn primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simpan Perintah</span>
+                </button>
+                <button class="btn ghost" type="button" id="btnCancelForm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <span>Batal</span>
+                </button>
               </div>
             </form>
 
@@ -529,8 +588,14 @@
               </select>
               <p class="hint">Pengaturan ini berlaku untuk perintah bawaan dan langsung memengaruhi <code>!help</code> serta apakah perintahnya bisa dipakai di chat tersebut.</p>
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Tampilan</button>
-                <button class="btn ghost" type="button" id="btnCmdScopeCancel">Batal</button>
+                <button class="btn primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simpan Tampilan</span>
+                </button>
+                <button class="btn ghost" type="button" id="btnCmdScopeCancel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <span>Batal</span>
+                </button>
               </div>
             </form>
 
@@ -543,9 +608,21 @@
           </div>
 
           <div class="card">
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+              </span>
+              <div>
+                <h2>Auto-reply</h2>
+                <p class="section-desc">Balasan otomatis berdasarkan kata kunci, dengan gambar &amp; target pilihan.</p>
+              </div>
+            </div>
             <div class="toolbar">
               <input id="autoSearch" class="search-input" type="search" placeholder="Cari kata kunci..." />
-              <button id="btnShowAutoForm" class="btn primary">+ Tambah Auto-reply</button>
+              <button id="btnShowAutoForm" class="btn primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Auto-reply</span>
+              </button>
             </div>
 
             <form id="autoForm" class="sub-panel" hidden>
@@ -578,8 +655,14 @@
                 <div class="picker-head">
                   <label style="margin:12px 0 6px">Centang ke mana saja auto-reply ini aktif:</label>
                   <div class="row" style="gap:6px">
-                    <button type="button" id="btnAutoPickAll" class="btn ghost small">Pilih Semua</button>
-                    <button type="button" id="btnAutoPickClear" class="btn ghost small">Kosongkan</button>
+                    <button type="button" id="btnAutoPickAll" class="btn ghost small">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                      <span>Pilih Semua</span>
+                    </button>
+                    <button type="button" id="btnAutoPickClear" class="btn ghost small">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                      <span>Kosongkan</span>
+                    </button>
                   </div>
                 </div>
                 <div id="autoTargetPicker" class="picker-box"></div>
@@ -601,9 +684,15 @@
 
               <label>Gambar (opsional)</label>
               <div class="image-picker">
-                <label class="btn ghost small file-label" for="autoImage">Pilih Gambar</label>
+                <label class="btn ghost small file-label" for="autoImage">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  <span>Pilih Gambar</span>
+                </label>
                 <input id="autoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
-                <button type="button" id="autoImageClear" class="btn ghost small">Hapus Gambar</button>
+                <button type="button" id="autoImageClear" class="btn ghost small">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  <span>Hapus Gambar</span>
+                </button>
                 <span id="autoImageName" class="hint">Tanpa gambar</span>
               </div>
               <img id="autoImagePreview" class="img-preview" alt="Pratinjau gambar" hidden />
@@ -615,8 +704,14 @@
               </div>
 
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Auto-reply</button>
-                <button class="btn ghost" type="button" id="btnCancelAuto">Batal</button>
+                <button class="btn primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simpan Auto-reply</span>
+                </button>
+                <button class="btn ghost" type="button" id="btnCancelAuto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <span>Batal</span>
+                </button>
               </div>
             </form>
 
@@ -629,8 +724,14 @@
           </div>
 
           <div class="card">
-            <div class="card-head">
-              <h2>Balas AI</h2>
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v1a7 7 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v4"></path><circle cx="9" cy="10" r="1" fill="currentColor"></circle><circle cx="15" cy="10" r="1" fill="currentColor"></circle></svg>
+              </span>
+              <div>
+                <h2>Balas AI</h2>
+                <p class="section-desc">Balasan otomatis berbasis AI untuk pesan yang tidak cocok dengan auto-reply.</p>
+              </div>
               <span class="badge" id="aiStatusBadge">Nonaktif</span>
             </div>
             <p class="hint">Bot menjawab pesan yang tidak cocok dengan auto-reply memakai API AI kompatibel-OpenAI (mis. Z.ai). Pengaturan langsung aktif tanpa restart bot.</p>
@@ -671,8 +772,14 @@
               <textarea id="aiSystemPrompt" placeholder="Kamu adalah asisten WhatsApp yang ramah..."></textarea>
 
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Balas AI</button>
-                <button class="btn ghost" type="button" id="btnAiTest">Tes Balasan</button>
+                <button class="btn primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simpan Balas AI</span>
+                </button>
+                <button class="btn ghost" type="button" id="btnAiTest">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  <span>Tes Balasan</span>
+                </button>
               </div>
               <div id="aiTestResult" class="warn-note" hidden></div>
             </form>
@@ -681,9 +788,21 @@
 
         <section id="tab-broadcast" class="tab" aria-labelledby="pageTitle">
           <div class="card">
+            <div class="section-head">
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+              </span>
+              <div>
+                <h2>Broadcast</h2>
+                <p class="section-desc">Jadwalkan pesan otomatis ke satu atau semua grup, lengkap dengan gambar.</p>
+              </div>
+            </div>
             <div class="toolbar">
               <input id="bcSearch" class="search-input" type="search" placeholder="Cari broadcast..." />
-              <button id="btnShowBroadcastForm" class="btn primary">+ Tambah Broadcast</button>
+              <button id="btnShowBroadcastForm" class="btn primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Broadcast</span>
+              </button>
             </div>
 
             <form id="broadcastForm" class="sub-panel" hidden>
@@ -717,9 +836,15 @@
 
               <label>Gambar (opsional)</label>
               <div class="image-picker">
-                <label class="btn ghost small file-label" for="bcImage">Pilih Gambar</label>
+                <label class="btn ghost small file-label" for="bcImage">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  <span>Pilih Gambar</span>
+                </label>
                 <input id="bcImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
-                <button type="button" id="bcImageClear" class="btn ghost small">Hapus Gambar</button>
+                <button type="button" id="bcImageClear" class="btn ghost small">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  <span>Hapus Gambar</span>
+                </button>
                 <span id="bcImageName" class="hint">Tanpa gambar</span>
               </div>
               <img id="bcImagePreview" class="img-preview" alt="Pratinjau gambar" hidden />
@@ -729,8 +854,14 @@
                 <label class="switch"><input id="bcEnabled" type="checkbox" checked /><span class="slider"></span></label>
               </div>
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Broadcast</button>
-                <button class="btn ghost" type="button" id="btnCancelBroadcast">Batal</button>
+                <button class="btn primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simpan Broadcast</span>
+                </button>
+                <button class="btn ghost" type="button" id="btnCancelBroadcast">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <span>Batal</span>
+                </button>
               </div>
               <p class="hint">Semua jadwal memakai zona waktu Asia/Jakarta (WIB).</p>
             </form>
@@ -748,7 +879,10 @@
           <div class="card">
             <div class="card-head">
               <h2>Daftar Grup</h2>
-              <button id="btnRefreshGroups" class="btn ghost small" type="button">Muat ulang</button>
+              <button id="btnRefreshGroups" class="btn ghost small" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <span>Muat ulang</span>
+              </button>
             </div>
             <div class="toolbar" style="margin-top:12px">
               <input id="grpSearch" class="search-input" type="search" placeholder="Cari nama atau ID grup..." />
@@ -826,15 +960,24 @@
               <input id="grpAdminOnly" placeholder="tagall, menu" />
 
               <div class="form-actions">
-                <button class="btn primary" type="submit">Simpan Pengaturan</button>
-                <button class="btn danger" type="button" id="btnResetGroup">Kembali ke Global</button>
+                <button class="btn primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simpan Pengaturan</span>
+                </button>
+                <button class="btn danger" type="button" id="btnResetGroup">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                  <span>Kembali ke Global</span>
+                </button>
               </div>
             </form>
 
             <div class="sub-panel">
               <h3>Perintah khusus grup ini</h3>
               <div class="toolbar">
-                <button id="btnGrpCmdShow" class="btn ghost small" type="button">+ Tambah Perintah</button>
+                <button id="btnGrpCmdShow" class="btn ghost small" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>Tambah Perintah</span>
+                </button>
               </div>
               <form id="grpCmdForm" class="sub-panel" hidden>
                 <input type="hidden" id="grpCmdEditing" />
@@ -855,8 +998,14 @@
                   <label class="switch"><input id="grpCmdEnabled" type="checkbox" checked /><span class="slider"></span></label>
                 </div>
                 <div class="form-actions">
-                  <button class="btn primary" type="submit">Simpan Perintah</button>
-                  <button class="btn ghost" type="button" id="btnGrpCmdCancel">Batal</button>
+                  <button class="btn primary" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Simpan Perintah</span>
+                  </button>
+                  <button class="btn ghost" type="button" id="btnGrpCmdCancel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <span>Batal</span>
+                  </button>
                 </div>
               </form>
               <table class="resp-table">
@@ -868,7 +1017,10 @@
             <div class="sub-panel">
               <h3>Auto-reply khusus grup ini</h3>
               <div class="toolbar">
-                <button id="btnGrpAutoShow" class="btn ghost small" type="button">+ Tambah Auto-reply</button>
+                <button id="btnGrpAutoShow" class="btn ghost small" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>Tambah Auto-reply</span>
+                </button>
               </div>
               <form id="grpAutoForm" class="sub-panel" hidden>
                 <input type="hidden" id="grpAutoEditing" />
@@ -891,9 +1043,15 @@
 
                 <label>Gambar (opsional)</label>
                 <div class="image-picker">
-                  <label class="btn ghost small file-label" for="grpAutoImage">Pilih Gambar</label>
+                  <label class="btn ghost small file-label" for="grpAutoImage">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Pilih Gambar</span>
+                  </label>
                   <input id="grpAutoImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
-                  <button type="button" id="grpAutoImageClear" class="btn ghost small">Hapus Gambar</button>
+                  <button type="button" id="grpAutoImageClear" class="btn ghost small">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>Hapus Gambar</span>
+                  </button>
                   <span id="grpAutoImageName" class="hint">Tanpa gambar</span>
                 </div>
                 <img id="grpAutoImagePreview" class="img-preview" alt="Pratinjau gambar" hidden />
@@ -904,8 +1062,14 @@
                   <label class="switch"><input id="grpAutoEnabled" type="checkbox" checked /><span class="slider"></span></label>
                 </div>
                 <div class="form-actions">
-                  <button class="btn primary" type="submit">Simpan Auto-reply</button>
-                  <button class="btn ghost" type="button" id="btnGrpAutoCancel">Batal</button>
+                  <button class="btn primary" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Simpan Auto-reply</span>
+                  </button>
+                  <button class="btn ghost" type="button" id="btnGrpAutoCancel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <span>Batal</span>
+                  </button>
                 </div>
               </form>
               <table class="resp-table">
@@ -926,28 +1090,51 @@
                 <h2>Statistik Pesan</h2>
                 <p class="section-desc">Ringkasan aktivitas pesan, pengirim teratas, dan tren 14 hari.</p>
               </div>
-              <button id="btnRefreshStats" class="btn ghost small" type="button">Muat ulang</button>
+              <button id="btnRefreshStats" class="btn ghost small" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <span>Muat ulang</span>
+              </button>
             </div>
             <div class="kpi-grid" style="margin-bottom:16px">
-              <div class="kpi-card">
-                <span>Total Pesan</span>
-                <strong id="statTotal">0</strong>
-                <small>Semua waktu</small>
+              <div class="kpi-card kpi-bot">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <div class="kpi-body">
+                  <span>Total Pesan</span>
+                  <strong id="statTotal">0</strong>
+                  <small>Semua waktu</small>
+                </div>
               </div>
-              <div class="kpi-card">
-                <span>Hari Ini</span>
-                <strong id="statToday">0</strong>
-                <small>00:00 WIB</small>
+              <div class="kpi-card kpi-info">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </span>
+                <div class="kpi-body">
+                  <span>Hari Ini</span>
+                  <strong id="statToday">0</strong>
+                  <small>00:00 WIB</small>
+                </div>
               </div>
-              <div class="kpi-card">
-                <span>Pengirim Tercatat</span>
-                <strong id="statSenders">0</strong>
-                <small>Unik</small>
+              <div class="kpi-card kpi-warn">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+                <div class="kpi-body">
+                  <span>Pengirim Tercatat</span>
+                  <strong id="statSenders">0</strong>
+                  <small>Unik</small>
+                </div>
               </div>
-              <div class="kpi-card">
-                <span>Grup Aktif</span>
-                <strong id="statGroups">0</strong>
-                <small>Dengan aktivitas</small>
+              <div class="kpi-card kpi-info">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+                <div class="kpi-body">
+                  <span>Grup Aktif</span>
+                  <strong id="statGroups">0</strong>
+                  <small>Dengan aktivitas</small>
+                </div>
               </div>
             </div>
             <div class="chart-head">
@@ -955,37 +1142,34 @@
               <span class="hint">Ketuk batang grafik untuk detail</span>
             </div>
             <div id="chart" class="chart" role="img" aria-label="Grafik aktivitas 14 hari"></div>
-            <div class="card" style="margin-top:16px">
-              <div class="card-head">
-                <h3>Pengirim Teratas</h3>
-              </div>
+            <div class="section-block" style="margin-top:24px">
+              <h3>Pengirim Teratas</h3>
               <table class="resp-table">
                 <thead><tr><th>Pengirim</th><th>Pesan</th></tr></thead>
                 <tbody id="topSenders"></tbody>
               </table>
             </div>
-            <div class="card" style="margin-top:16px">
-              <div class="card-head">
-                <h3>Aktivitas per Grup</h3>
-              </div>
+            <div class="section-block" style="margin-top:18px">
+              <h3>Aktivitas per Grup</h3>
               <table class="resp-table">
                 <thead><tr><th>Grup</th><th>Pesan</th><th>Anggota aktif</th></tr></thead>
                 <tbody id="groupStatBody"></tbody>
               </table>
             </div>
-            <div class="card" style="margin-top:16px">
-              <div class="card-head">
-                <h3>Perintah Teratas</h3>
-              </div>
+            <div class="section-block" style="margin-top:18px">
+              <h3>Perintah Teratas</h3>
               <table class="resp-table">
                 <thead><tr><th>Perintah</th><th>Jumlah</th></tr></thead>
                 <tbody id="cmdStatBody"></tbody>
               </table>
             </div>
-            <div class="card" style="margin-top:16px">
+            <div class="section-block" style="margin-top:18px">
               <div class="card-head">
                 <h3>Riwayat Moderasi</h3>
-                <button id="btnClearModLog" class="btn ghost small" type="button">Bersihkan</button>
+                <button id="btnClearModLog" class="btn ghost small" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  <span>Bersihkan</span>
+                </button>
               </div>
               <p class="hint">Pesan terakhir yang dihapus otomatis oleh moderasi.</p>
               <table class="resp-table">
@@ -1020,20 +1204,26 @@
                     <span>Pilih File Backup</span>
                     <input id="backupFile" type="file" accept=".json" hidden />
                   </label>
-                  <button class="btn primary full" id="btnRestoreBackup" type="button" style="margin-top:8px">Pulihkan</button>
+                  <button class="btn primary full" id="btnRestoreBackup" type="button" style="margin-top:8px">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    <span>Pulihkan</span>
+                  </button>
                 </div>
               </div>
             </div>
             <div id="restoreInfo" class="warn-note" hidden></div>
 
-            <div class="card" style="margin-top:24px;border-color:color-mix(in srgb, var(--danger) 35%, transparent);background:var(--danger-soft)">
+            <div class="danger-zone" style="margin-top:24px">
               <div class="card-head">
-                <h3 style="color:var(--danger)">Hapus Konfigurasi Global</h3>
+                <h3>Hapus Konfigurasi Global</h3>
               </div>
-              <p class="hint" style="color:var(--text)">Menghapus <strong>pengaturan global</strong> (aturan, sambutan, moderasi, daftar perintah admin), semua <strong>perintah kustom</strong>, <strong>auto-reply global</strong>, dan semua <strong>jadwal broadcast</strong>.</p>
-              <p class="hint" style="color:var(--text)">Tidak menghapus: statistik pesan, pengaturan/perintah/auto-reply per grup, sesi WhatsApp, dan file <code>data/</code>.</p>
-              <p class="hint" style="color:var(--text)">Unduh backup dulu bila ragu.</p>
-              <button class="btn danger" id="btnDeleteGlobal" type="button">HAPUS</button>
+              <p class="hint">Menghapus <strong>pengaturan global</strong> (aturan, sambutan, moderasi, daftar perintah admin), semua <strong>perintah kustom</strong>, <strong>auto-reply global</strong>, dan semua <strong>jadwal broadcast</strong>.</p>
+              <p class="hint">Tidak menghapus: statistik pesan, pengaturan/perintah/auto-reply per grup, sesi WhatsApp, dan file <code>data/</code>.</p>
+              <p class="hint">Unduh backup dulu bila ragu.</p>
+              <button class="btn danger" id="btnDeleteGlobal" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                  <span>HAPUS</span>
+                </button>
             </div>
 
             <div class="card" style="margin-top:16px">
@@ -1042,8 +1232,14 @@
               </div>
               <p class="hint">Pasang dashboard ini sebagai aplikasi Android agar langsung muncul ikon <strong>WABOT!</strong> di layar utama dan bisa dibuka layar penuh tanpa address bar.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-                <button class="btn primary" id="btnInstallPwaCard" type="button">Pasang Aplikasi Android</button>
-                <button class="btn info" id="btnOpenCompact" type="button">Buka Mode Ringkas</button>
+                <button class="btn primary" id="btnInstallPwaCard" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Pasang Aplikasi Android</span>
+                </button>
+                <button class="btn info" id="btnOpenCompact" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                  <span>Buka Mode Ringkas</span>
+                </button>
               </div>
               <p id="pwaStatusText" class="hint" style="margin-top:10px"></p>
             </div>
@@ -1061,7 +1257,23 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div class="sheet-grid" id="moreGrid"></div>
+      <div class="sheet-grid" id="moreGrid">
+        <button class="sheet-btn" type="button" data-tab="group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Grup</span>
+          <small>Izin bot &amp; pengaturan per grup</small>
+        </button>
+        <button class="sheet-btn" type="button" data-tab="config">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Pengaturan</span>
+          <small>Prefix, PIN, jam tenang, moderasi</small>
+        </button>
+        <button class="sheet-btn" type="button" data-tab="backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Backup &amp; Aplikasi</span>
+          <small>Unduh, pulihkan &amp; pasang PWA</small>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1083,7 +1295,7 @@
       <span>Statistik</span>
     </button>
     <button class="bnav-item" id="btnMoreNav" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor"></circle></svg>
       <span>Lainnya</span>
     </button>
   </nav>
