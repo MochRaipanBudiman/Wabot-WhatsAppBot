@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WABOT!</string>
+
+    <!-- Navigasi -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_commands">Perintah</string>
+    <string name="nav_broadcast">Broadcast</string>
+    <string name="nav_groups">Grup</string>
+    <string name="nav_stats">Statistik</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_more">Lainnya</string>
+
+    <!-- Dashboard -->
+    <string name="status_bot">Status Bot</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="restart">Restart</string>
+    <string name="loading">Memuat...</string>
+    <string name="bot_active">Aktif</string>
+    <string name="bot_stopped">Mati</string>
+    <string name="bot_starting">Menyala...</string>
+    <string name="waiting_scan">Menunggu QR</string>
+    <string name="groups_active">Grup Aktif</string>
+    <string name="messages_today">Pesan Hari Ini</string>
+    <string name="active_broadcasts">Broadcast Aktif</string>
+    <string name="scan_qr">Scan QR WhatsApp</string>
+    <string name="waiting_qr">Menunggu QR Code...</string>
+    <string name="qr_hint">Buka WhatsApp di HP → Perangkat Tertaut → Tautkan Perangkat lalu arahkan ke kode QR.</string>
+
+    <!-- Perintah -->
+    <string name="add_command">Tambah Perintah</string>
+    <string name="edit_command">Edit Perintah</string>
+    <string name="command_name">Nama perintah</string>
+    <string name="command_desc">Deskripsi</string>
+    <string name="command_reply">Balasan bot</string>
+    <string name="command_scope">Tampilkan di</string>
+    <string name="scope_all">Semua chat</string>
+    <string name="scope_private">Hanya pesan pribadi</string>
+    <string name="scope_group">Hanya grup</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Hapus</string>
+    <string name="no_commands">Belum ada perintah.</string>
+
+    <!-- Auto-reply -->
+    <string name="add_autoreply">Tambah Auto-reply</string>
+    <string name="keyword">Kata kunci</string>
+    <string name="match_contains">Mengandung kata kunci</string>
+    <string name="match_starts">Dimulai dengan kata kunci</string>
+    <string name="match_exact">Persis sama</string>
+    <string name="reply">Balasan</string>
+
+    <!-- AI -->
+    <string name="ai_reply">Balas AI</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_base_url">Base URL API</string>
+    <string name="ai_api_key">API key</string>
+    <string name="ai_system_prompt">Instruksi sistem</string>
+    <string name="test_reply">Tes Balasan</string>
+
+    <!-- Broadcast -->
+    <string name="add_broadcast">Tambah Broadcast</string>
+    <string name="broadcast_name">Nama broadcast</string>
+    <string name="broadcast_message">Pesan</string>
+    <string name="schedule_daily">Setiap hari (jam WIB)</string>
+    <string name="schedule_interval">Interval (menit)</string>
+    <string name="schedule_once">Sekali (tanggal &amp; jam WIB)</string>
+
+    <!-- Grup -->
+    <string name="group_list">Daftar Grup</string>
+    <string name="allow_bot">Izinkan bot di grup ini</string>
+    <string name="group_settings">Pengaturan Grup</string>
+
+    <!-- Statistik -->
+    <string name="total_messages">Total Pesan</string>
+    <string name="today">Hari Ini</string>
+    <string name="top_senders">Pengirim Teratas</string>
+    <string name="group_activity">Aktivitas per Grup</string>
+    <string name="top_commands">Perintah Teratas</string>
+    <string name="moderation_history">Riwayat Moderasi</string>
+
+    <!-- Pengaturan -->
+    <string name="bot_prefix">Prefix perintah</string>
+    <string name="owner_number">Nomor owner (tanpa +)</string>
+    <string name="quiet_hours">Jam tenang</string>
+    <string name="moderation">Moderasi grup</string>
+    <string name="notifications">Notifikasi</string>
+
+    <!-- Backup -->
+    <string name="backup">Backup &amp; Restore</string>
+    <string name="download_backup">Unduh Backup (.json)</string>
+    <string name="restore">Pulihkan</string>
+    <string name="delete_config">Hapus Konfigurasi Global</string>
+
+    <!-- Update -->
+    <string name="update_available">Update Tersedia</string>
+    <string name="update_now">Update Sekarang</string>
+    <string name="checking_update">Memeriksa update...</string>
+    <string name="up_to_date">Sudah versi terbaru</string>
+    <string name="update_failed">Gagal memeriksa update</string>
+
+    <!-- Umum -->
+    <string name="pin_dashboard">PIN Dashboard</string>
+    <string name="enter_pin">Masukkan PIN...</string>
+    <string name="sign_in">Masuk</string>
+    <string name="sign_out">Keluar</string>
+    <string name="ok">OK</string>
+    <string name="retry">Coba Lagi</string>
+</resources>
