@@ -26,6 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.wabot.app.ui.screens.AiReplyScreen
 import com.wabot.app.ui.screens.BackupScreen
+import com.wabot.app.ui.screens.LoginScreen
 import com.wabot.app.ui.screens.QrScreen
 import com.wabot.app.ui.screens.AutoReplyScreen
 import com.wabot.app.ui.screens.CommandsScreen
@@ -92,6 +93,7 @@ fun WabotApp() {
                 composable("aireply") { AiReplyScreen() }
                 composable("backup") { BackupScreen() }
                 composable("qr") { QrScreen(null) }
+                composable("login") { LoginScreen(onLogin = { /* TODO */ }) }
                 composable(Screen.Broadcast.route) { BroadcastScreen() }
                 composable(Screen.Groups.route) { GroupsScreen() }
                 composable(Screen.Stats.route) { StatsScreen() }
