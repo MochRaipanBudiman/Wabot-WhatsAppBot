@@ -1,29 +1,29 @@
 # WABOT! Android Cook Run — State
 
 ## Stage
-Stage 1: Core — build the riskiest slice (bot engine + router + QR pairing)
+Stage 2: Build — first full version
 
 ## Next
-Ask #1: Login PIN screen
-Ask #2: Dashboard with real bot status
-Ask #3: QR pairing display
-Ask #4: Commands CRUD
-Ask #5: Auto-reply CRUD
-Ask #6: AI reply form
-Ask #7: Broadcast CRUD
-Ask #8: Groups screen
-Ask #9: Stats screen
-Ask #10: Settings screen
-Ask #11: Backup/restore
-Ask #12: Update checker UI
-Ask #13: Theme toggle
-Ask #14: Language toggle
-Ask #15: Foreground service wired
-Ask #16: Notifications
-Ask #17: Boot receiver
-Ask #18: Empty states
-Ask #19: Error states
-Ask #20: CI workflow
+Ask #1: Login PIN screen ✅ (placeholder in WabotApp.kt)
+Ask #2: Dashboard with real bot status ✅ (DashboardScreen.kt wired to ViewModel)
+Ask #3: QR pairing display — TODO
+Ask #4: Commands CRUD — TODO
+Ask #5: Auto-reply CRUD — TODO
+Ask #6: AI reply form — TODO
+Ask #7: Broadcast CRUD — TODO
+Ask #8: Groups screen — TODO
+Ask #9: Stats screen — TODO
+Ask #10: Settings screen — TODO
+Ask #11: Backup/restore — TODO
+Ask #12: Update checker UI — TODO
+Ask #13: Theme toggle — TODO
+Ask #14: Language toggle — TODO
+Ask #15: Foreground service wired — TODO
+Ask #16: Notifications — TODO
+Ask #17: Boot receiver — TODO
+Ask #18: Empty states — TODO
+Ask #19: Error states — TODO
+Ask #20: CI workflow — TODO
 
 ## Open risks
 - JaWa library maturity (pre-1.0, breaking changes possible)
@@ -38,3 +38,4 @@ Ask #20: CI workflow
 - DI: Hilt — standard for Android, works with Compose
 - Storage: Room (structured data) + DataStore (prefs/PIN) — standard split
 - Images: SAF (Storage Access Framework) — no permission needed, works on all Android versions
+- ViewModel: DashboardViewModel wired to BotEngine + WabotDatabase via Hilt
