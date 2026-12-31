@@ -10,7 +10,8 @@ function isGrup(msg) {
 }
 
 // Perintah yang benar-benar bisa dipanggil di chat ini, dengan urutan
-// kekalahan yang sama seperti router: perintah grup > kustom global > bawaan.
+// kekalahan yang sama seperti router: perintah grup > kustom global.
+// (builtIns saat ini kosong — semua perintah dari dashboard.)
 function daftarPerintah(msg) {
   const { builtIns } = require('./index');
   const grup = isGrup(msg);
@@ -66,6 +67,9 @@ function daftarAutoReply(msg) {
 module.exports = {
   name: 'help',
   description: 'Menampilkan daftar perintah yang tersedia di chat ini',
+
+  // Diekspor untuk pengujian unit (daftarPerintah/daftarAutoReply).
+  __test: { daftarPerintah, daftarAutoReply },
 
   async execute(msg) {
     const prefix = effective.getPrefix(msg.from);

@@ -12,21 +12,12 @@ const { readCustomCommands } = require('./custom');
 const { readGroupCommands } = require('./groupCustom');
 const commandScopes = require('../services/commandScopes');
 
-const builtIns = {
-  help,
-  ping,
-  echo,
-  waktu,
-  group,
-  menu,
-  tagall,
-  stats,
-  admin,
-  rules,
-};
+// Semua perintah bawaan dihapus — bot hanya memakai perintah kustom yang
+// didefinisikan pengguna dari dashboard (global maupun per grup).
+const builtIns = {};
 
 // Perintah kustom dibaca ulang setiap pesan. Perintah grup mengalahkan perintah
-// global dengan nama sama; builtIns diletakkan terakhir agar tidak bisa ditimpa.
+// global; builtIns (saat ini kosong) diletakkan terakhir agar tidak bisa ditimpa.
 function getCommands(chatId) {
   const grup = String(chatId || '').endsWith('@g.us');
   const hasil = { ...readCustomCommands(chatId), ...readGroupCommands(chatId) };

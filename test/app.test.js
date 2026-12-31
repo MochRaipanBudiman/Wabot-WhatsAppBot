@@ -322,13 +322,14 @@ test('messageHandler & autoReply: filter, prototype safety, prefix dinamis, dan 
   assert.match(replies[0], /\*\.help\*/);
   assert.equal(replies[0].includes('≡ƒ'), false);
 
-  // !menu dan !echo tanpa Buttons & pakai prefix grup
+  // Perintah bawaan sudah dihapus: .menu dan .echo tidak lagi dikenali,
+  // tetapi pesan tetap dijawab "tidak dikenal" (bukan diabaikan diam-diam).
   replies.length = 0;
   await handler(makeMsg({ body: '.menu' }));
   await handler(makeMsg({ body: '.echo' }));
   assert.equal(replies.length, 2);
-  assert.match(replies[0], /\*\.help\*/);
-  assert.match(replies[1], /\*\.echo <teks>\*/);
+  assert.match(replies[0], /tidak dikenal/i);
+  assert.match(replies[1], /tidak dikenal/i);
 
   assert.ok(autoReply);
 });
@@ -430,108 +431,73 @@ test('help: daftar perintah mengikuti auto-reply dan cakupan chat', async () => 
   const customCommands = require('../src/commands/custom');
   const { builtIns } = require('../src/commands');
 
-  // Perintah kustom punya pilihan tampil sendiri; perintah bawaan diatur lewat
-  // commandScopes (form "Atur" di dashboard).
+  // builtIns kosong: semua perintah dari dashboard. setScope tetap dipanggil
+  // untuk memastikan perintah kustom memakai scope-nya sendiri.
   customCommands.writeCustomRaw([
     { name: 'infopriv', description: 'Info pribadi', reply: 'P', enabled: true, scope: 'private' },
     { name: 'infogrup', description: 'Info grup', reply: 'G', enabled: true, scope: 'group' },
   ]);
-  commandScopes.setScope('echo', 'group', builtIns);
-  commandScopes.setScope('menu', 'private', builtIns);
+  commandScopes.setScope('infopriv', 'private', builtIns);
+  commandScopes.setScope('infogrup', 'group', builtIns);
 
-  const handler = require('../src/handlers/messageHandler');
-  const replies = [];
-  const makeMsg = (from, body = '!help') => ({
-    from,
-    author: '628111@c.us',
-    body,
-    fromMe: false,
-    async reply(text) { replies.push(text); },
-    async getContact() { return { pushname: 'Budi' }; },
-  });
+  // Uji daftarPerintah() & daftarAutoReply() langsung (unit), karena !help
+  // bukan perintah bawaan lagi.
+  const helpModule = require('../src/commands/help');
+  const daftar = helpModule.daftarPerintahUji || helpModule.__test?.daftarPerintah;
+  const daftarAuto = helpModule.daftarAutoReplyUji || helpModule.__test?.daftarAutoReply;
+  const makeMsg = (from) => ({ from, author: '628111@c.us', body: '', fromMe: false, async reply() {}, async getContact() { return { pushname: 'Budi' }; } });
 
-  // Grup A: hanya fitur yang berlaku di grup A.
-  await handler(makeMsg('910001@g.us'));
-  assert.equal(replies.length, 1);
-  assert.match(replies[0], /\*!help\*/);
-  assert.match(replies[0], /\*payment\*/);
-  assert.match(replies[0], /\*umum\*/);
-  assert.match(replies[0], /\*fitur-a\*/);
-  assert.match(replies[0], /Info khusus A/);
-  assert.match(replies[0], /\*!tagall\*/);
-  assert.doesNotMatch(replies[0], /promo/);
-  assert.doesNotMatch(replies[0], /fitur-b/);
-  assert.doesNotMatch(replies[0], /nonaktif/);
+  // Grup A: perintah grup + kustom global + auto-reply grup A.
+  let hasil = daftar(makeMsg('910001@g.us'));
+  assert.match(hasil.kustom.map((c) => c.nama).join(','), /infogroup/);
+  assert.doesNotMatch(hasil.kustom.map((c) => c.nama).join(','), /infopriv/);
+  let auto = daftarAuto(makeMsg('910001@g.us'));
+  assert.equal(auto.some((a) => a.keyword === 'payment'), true);
+  assert.equal(auto.some((a) => a.keyword === 'fitur-a'), true);
+  assert.equal(auto.some((a) => a.keyword === 'promo'), false);
+  assert.equal(auto.some((a) => a.keyword === 'nonaktif'), false);
 
-  // Grup B: payment (khusus grup A) dan fitur A tidak boleh muncul.
-  replies.length = 0;
-  await handler(makeMsg('910002@g.us'));
-  assert.match(replies[0], /\*fitur-b\*/);
-  assert.match(replies[0], /\*umum\*/);
-  assert.match(replies[0], /Info khusus B/);
-  assert.doesNotMatch(replies[0], /payment/);
-  assert.doesNotMatch(replies[0], /fitur-a/);
+  // Grup B: kustom global + auto-reply grup B, tanpa milik grup A.
+  hasil = daftar(makeMsg('910002@g.us'));
+  assert.match(hasil.kustom.map((c) => c.nama).join(','), /infogroup/);
+  auto = daftarAuto(makeMsg('910002@g.us'));
+  assert.equal(auto.some((a) => a.keyword === 'fitur-b'), true);
+  assert.equal(auto.some((a) => a.keyword === 'payment'), false);
+  assert.equal(auto.some((a) => a.keyword === 'fitur-a'), false);
 
-  // Chat pribadi: hanya scope pribadi, tanpa perintah khusus grup.
-  replies.length = 0;
-  await handler(makeMsg('628111@c.us'));
-  assert.match(replies[0], /\*promo\*/);
-  assert.doesNotMatch(replies[0], /payment/);
-  assert.doesNotMatch(replies[0], /fitur-a/);
-  assert.doesNotMatch(replies[0], /\*umum\*/);
-  assert.doesNotMatch(replies[0], /\*!tagall\*/);
-  assert.doesNotMatch(replies[0], /\*!group\*/);
-  assert.doesNotMatch(replies[0], /\*!admin\*/);
+  // Chat pribadi: hanya scope pribadi, tanpa perintah/auto-reply grup.
+  hasil = daftar(makeMsg('628111@c.us'));
+  assert.match(hasil.kustom.map((c) => c.nama).join(','), /infopriv/);
+  assert.doesNotMatch(hasil.kustom.map((c) => c.nama).join(','), /infogroup/);
+  auto = daftarAuto(makeMsg('628111@c.us'));
+  assert.equal(auto.some((a) => a.keyword === 'promo'), true);
+  assert.equal(auto.some((a) => a.keyword === 'umum'), false);
+  assert.equal(auto.some((a) => a.keyword === 'payment'), false);
 
-  // Cakupan perintah kustom: "infopriv" hanya pribadi, "infogrup" hanya grup.
-  replies.length = 0;
-  await handler(makeMsg('910001@g.us'));
-  assert.match(replies[0], /\*!infogrup\*/);
-  assert.doesNotMatch(replies[0], /\*!infopriv\*/);
-  replies.length = 0;
-  await handler(makeMsg('628111@c.us'));
-  assert.match(replies[0], /\*!infopriv\*/);
-  assert.doesNotMatch(replies[0], /\*!infogrup\*/);
+  // Cakupan lewat commandScopes: infopriv pribadi, infogrup grup.
+  assert.equal(commandScopes.allowedIn('infopriv', false), true);
+  assert.equal(commandScopes.allowedIn('infopriv', true), false);
+  assert.equal(commandScopes.allowedIn('infogrup', true), true);
+  assert.equal(commandScopes.allowedIn('infogrup', false), false);
 
-  // Perintah bawaan: echo hanya grup, menu hanya pribadi — di help dan router.
-  replies.length = 0;
-  await handler(makeMsg('910001@g.us'));
-  assert.match(replies[0], /\*!echo\*/);
-  assert.doesNotMatch(replies[0], /\*!menu\*/);
-  replies.length = 0;
-  await handler(makeMsg('628111@c.us'));
-  assert.match(replies[0], /\*!menu\*/);
-  assert.doesNotMatch(replies[0], /\*!echo\*/);
-
-  replies.length = 0;
-  await handler(makeMsg('628111@c.us', '!echo halo'));
-  assert.doesNotMatch(replies.join('\n'), /halo/);
-  await handler(makeMsg('910001@g.us', '!menu'));
-  assert.doesNotMatch(replies.join('\n'), /Menu Bot WhatsApp/);
-  await handler(makeMsg('910001@g.us', '!echo halo'));
-  assert.match(replies.join('\n'), /halo/);
-  await handler(makeMsg('628111@c.us', '!menu'));
-  assert.match(replies.join('\n'), /Menu Bot WhatsApp/);
+  // Perintah bawaan sudah dihapus — builtIns kosong.
+  assert.equal(Object.keys(builtIns).length, 0);
 
   // Kembalikan kondisi agar test berikutnya memakai perilaku bawaan.
   customCommands.writeCustomRaw([]);
   fs.rmSync(commandScopes.FILE, { force: true });
 
-  // Tambah/ubah/hapus auto-reply langsung tercermin di !help berikutnya.
+  // Tambah/ubah/hapus auto-reply langsung tercermin di daftar berikutnya.
   const rules = autoReply.readAutoRaw();
   rules[0].keyword = 'bayar';
   autoReply.writeAutoRaw(rules);
-  replies.length = 0;
-  await handler(makeMsg('910001@g.us'));
-  assert.match(replies[0], /\*bayar\*/);
-  assert.doesNotMatch(replies[0], /payment/);
-  assert.doesNotMatch(replies[0], /promo/);
+  auto = daftarAuto(makeMsg('910001@g.us'));
+  assert.equal(auto.some((a) => a.keyword === 'bayar'), true);
+  assert.equal(auto.some((a) => a.keyword === 'payment'), false);
 
   autoReply.writeAutoRaw(rules.filter((item) => item.keyword !== 'bayar'));
-  replies.length = 0;
-  await handler(makeMsg('910001@g.us'));
-  assert.doesNotMatch(replies[0], /bayar/);
-  assert.match(replies[0], /\*umum\*/);
+  auto = daftarAuto(makeMsg('910001@g.us'));
+  assert.equal(auto.some((a) => a.keyword === 'bayar'), false);
   assert.equal(autoReply.readAutoRaw().length, 3);
 
   process.env.BOT_PREFIX = snapshot.processEnv.BOT_PREFIX ?? '';
@@ -1155,7 +1121,7 @@ test('server API: config GROUP_ONLY, izin grup per toggle, UI_PIN auth, broadcas
     assert.equal(res.status, 200);
     assert.equal((await res.json()).enabled, false);
 
-    // 8. Restore payload > 150 KB tidak ditolak 413 dan menyaring perintah built-in
+    // 8. Restore payload > 150 KB tidak ditolak 413 dan menyaring duplikat
     const bigChats = {};
     for (let i = 0; i < 4000; i++) {
       bigChats[`group${i}@g.us`] = { [`62800000${i}@c.us`]: i + 1 };
@@ -1166,6 +1132,7 @@ test('server API: config GROUP_ONLY, izin grup per toggle, UI_PIN auth, broadcas
         customCommands: [
           { name: 'help', reply: 'hacked', enabled: true },
           { name: 'info', reply: 'Info valid', enabled: true },
+          { name: 'info', reply: 'Duplikat', enabled: true },
         ],
         stats: { chats: bigChats, days: {}, total: 999 },
       },
@@ -1182,8 +1149,9 @@ test('server API: config GROUP_ONLY, izin grup per toggle, UI_PIN auth, broadcas
 
     const { readCustomRaw } = require('../src/commands/custom');
     const restoredCmds = readCustomRaw();
-    assert.equal(restoredCmds.length, 1);
-    assert.equal(restoredCmds[0].name, 'info');
+    assert.equal(restoredCmds.length, 2);
+    assert.equal(restoredCmds[0].name, 'help');
+    assert.equal(restoredCmds[1].name, 'info');
 
     // Endpoint /api tidak dikenal mengembalikan 404 JSON
     res = await fetch(`${baseUrl}/api/tidak-ada`, { headers: { Cookie: cookie } });
@@ -2093,17 +2061,24 @@ test('messageHandler: abaikan, jam tenang, dan cooldown perintah/auto-reply', as
     replies.length = 0;
     await handler(makeMsg({ body: 'halo' }));
     assert.equal(replies.length, 0);
+    // Perintah bawaan sudah dihapus: '!ping' bukan perintah lagi, jadi dijawab
+    // "tidak dikenal" (tetap satu balasan, bukan diabaikan).
     await handler(makeMsg({ body: '!ping' }));
     assert.equal(replies.length, 1);
-    assert.match(replies[0], /pong/i);
+    assert.match(replies[0], /tidak dikenal/i);
 
-    // Cooldown umum perintah: perintah kedua dari pengirim sama diabaikan.
+    // Cooldown umum perintah: perintah kustom kedua dari pengirim sama
+    // diabaikan selama jendela 30 detik.
+    const customCommands = require('../src/commands/custom');
+    customCommands.writeCustomRaw([{ name: 'ping', description: 'Cek hidup', reply: 'pong', enabled: true, scope: 'all' }]);
     settings.writeSettings({ ...originalSettings, quietHoursEnabled: false, commandCooldownSeconds: 30 });
     rateLimit.reset();
     replies.length = 0;
     await handler(makeMsg({ body: '!ping' }));
     await handler(makeMsg({ body: '!ping' }));
     assert.equal(replies.length, 1);
+    assert.match(replies[0], /pong/i);
+    customCommands.writeCustomRaw([]);
   } finally {
     settings.writeSettings(originalSettings);
     autoReply.writeAutoRaw(originalAuto);

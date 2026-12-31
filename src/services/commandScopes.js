@@ -63,12 +63,18 @@ function getScope(name) {
   return readRaw()[key] || defaultScope(key);
 }
 
-// Menyimpan pilihan hanya bila perintahnya benar-benar perintah bawaan.
+// Menyimpan pilihan tampilan perintah. Bila builtInNames diberikan sebagai
+// objek non-kosong, hanya nama yang ada di dalamnya yang boleh disimpan;
+// tanpa itu semua nama diterima (builtIns saat ini kosong — semua perintah
+// berasal dari dashboard).
 function setScope(name, scope, builtInNames) {
   const key = sanitizeName(name);
   const value = sanitizeScope(scope);
   if (!key || !value) return null;
-  if (builtInNames && !Object.hasOwn(builtInNames, key)) return null;
+  const daftarBawaan = builtInNames && typeof builtInNames === 'object'
+    ? Object.keys(builtInNames)
+    : null;
+  if (daftarBawaan && daftarBawaan.length && !Object.hasOwn(builtInNames, key)) return null;
   const semua = readRaw();
   semua[key] = value;
   writeJsonAtomic(FILE, semua);
