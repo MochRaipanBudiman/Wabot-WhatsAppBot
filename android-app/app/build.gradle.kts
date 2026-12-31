@@ -100,6 +100,9 @@ dependencies {
     // WhatsApp engine (Java library, unofficial — JaWa 0.0.8, Java 21)
     implementation("io.github.jochris:JaWa:0.0.8")
 
+    // QR code generation
+    implementation("com.google.zxing:core:3.5.3")
+
     // Exclude duplicate protobuf artifacts brought in by JaWa
     configurations.all {
         exclude(group = "com.google.protobuf", module = "protobuf-java")
