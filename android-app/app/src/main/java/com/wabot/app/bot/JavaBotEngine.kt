@@ -1,8 +1,9 @@
 package com.wabot.app.bot
 
-import com.wabot.app.data.CustomCommand
 import com.wabot.app.data.AutoReply
+import com.wabot.app.data.CustomCommand
 import com.wabot.app.data.GroupSetting
+import com.wabot.app.data.WabotDatabase
 import id.jawa.client.JaWaClient
 import id.jawa.domain.store.FileAuthStore
 import id.jawa.feature.messaging.MessageReceiver
@@ -17,8 +18,10 @@ import java.nio.file.Path
 /**
  * Implementasi engine berbasis JaWa (io.github.jochris:JaWa).
  * Koneksi WhatsApp asli; UI tinggal membaca state dan memanggil aksi.
+ * Semua data (perintah, auto-reply, grup) dimuat dari Room database lokal.
  */
 class JavaBotEngine(
+    private val database: WabotDatabase? = null,
     private val router: MessageRouter = MessageRouter(),
 ) : BotEngine {
 
@@ -114,7 +117,15 @@ class JavaBotEngine(
         client?.sendText(chatJid, text)
     }
 
-    override suspend fun loadCommands(): List<CustomCommand> = emptyList()
-    override suspend fun loadAutoReplies(): List<AutoReply> = emptyList()
-    override suspend fun loadGroups(): List<GroupSetting> = emptyList()
+    override suspend fun loadCommands(): List<CustomCommand> {
+        return database?.commandDao()?.getAllList() ?: emptyList()
+    }
+
+    override suspend fun loadAutoReplies(): List<AutoReply> {
+        return database?.autoReplyDao()?.getAllList() ?: emptyList()
+    }
+
+    override suspend fun loadGroups(): List<GroupSetting> {
+        return database?.groupSettingDao()?.getAllList() ?: emptyList()
+    }
 }

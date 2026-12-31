@@ -23,7 +23,7 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideBotEngine(): BotEngine {
-        return JavaBotEngine()
+    fun provideBotEngine(database: WabotDatabase): BotEngine {
+        return JavaBotEngine(database = database)
     }
 }
