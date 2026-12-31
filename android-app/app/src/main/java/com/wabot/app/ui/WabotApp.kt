@@ -24,6 +24,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.wabot.app.ui.screens.AiReplyScreen
 import com.wabot.app.ui.screens.AutoReplyScreen
 import com.wabot.app.ui.screens.CommandsScreen
 import com.wabot.app.ui.screens.DashboardScreen
@@ -86,6 +87,7 @@ fun WabotApp() {
                 composable(Screen.Dashboard.route) { DashboardScreen() }
                 composable(Screen.Commands.route) { CommandsScreen() }
                 composable("autoreply") { AutoReplyScreen() }
+                composable("aireply") { AiReplyScreen() }
                 composable(Screen.Broadcast.route) { BroadcastScreen() }
                 composable(Screen.Groups.route) { GroupsScreen() }
                 composable(Screen.Stats.route) { StatsScreen() }
